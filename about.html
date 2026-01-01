@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>About — Rentify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #0d9488, #06b6d4, #3b82f6);
+            --secondary-gradient: linear-gradient(135deg, #f8fafc, #e0f2fe, #ecfdf5);
+            --dark-gradient: linear-gradient(135deg, #111827, #1f2937, #374151);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-large: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--secondary-gradient);
+            overflow-x: hidden;
+        }
+
+        /* Glass morphism effect */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Button styles */
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-large);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        /* Header styles */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .logo-text h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin: -4px 0 0 0;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            margin: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 2rem 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="%23e5e7eb" stroke-width="1" opacity="0.3"/></pattern></defs><rect width="1000" height="1000" fill="url(%23grid)"/></svg>');
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.2s forwards;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .content-section {
+            margin-bottom: 5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .content-section.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Values Section */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .value-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-large);
+        }
+
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .value-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .value-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-large);
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin: 2rem auto 1rem;
+        }
+
+        .team-info {
+            padding: 0 2rem 2rem;
+        }
+
+        .team-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            counter-reset: stat-counter;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Process Section */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .process-step {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-light);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 2rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .process-step h3 {
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 5rem 2rem;
+            border-radius: 24px;
+            text-align: center;
+            margin: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            animation: float 20s linear infinite;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #0d9488;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-large);
+        }
+
+        /* Dark mode styles */
+        html[data-theme="dark"] body, body.dark-mode { 
+            background: linear-gradient(135deg,#0f172a,#1e293b); 
+            color:#f1f5f9; 
+        }
+        html[data-theme="dark"] .header, body.dark-mode .header { 
+            background: rgba(17, 24, 39, 0.95); 
+            border-bottom-color: #374151; 
+        }
+        html[data-theme="dark"] .navbar, body.dark-mode .navbar { 
+            background: rgba(17, 24, 39, 0.95); 
+        }
+        html[data-theme="dark"] .value-card, body.dark-mode .value-card { 
+            background: #1f2937; 
+            color: #f9fafb; 
+            border-color: #374151; 
+        }
+        html[data-theme="dark"] .glass, body.dark-mode .glass { 
+            background: rgba(31, 41, 55, 0.8); 
+            border-color: #374151; 
+        }
+        html[data-theme="dark"] .btn-primary, body.dark-mode .btn-primary { 
+            background: linear-gradient(135deg, #0891b2, #06b6d4); 
+        }
+        html[data-theme="dark"] .nav-link, body.dark-mode .nav-link { 
+            color: #f9fafb; 
+        }
+        html[data-theme="dark"] .nav-link:hover, body.dark-mode .nav-link:hover { 
+            color: #06b6d4; 
+        }
+        html[data-theme="dark"] .hero-title, body.dark-mode .hero-title { 
+            color: #f9fafb; 
+        }
+        html[data-theme="dark"] .hero-subtitle, body.dark-mode .hero-subtitle { 
+            color: #d1d5db; 
+        }
+        html[data-theme="dark"] .section-title, body.dark-mode .section-title { 
+            color: #f9fafb; 
+        }
+        html[data-theme="dark"] .section-subtitle, body.dark-mode .section-subtitle { 
+            color: #d1d5db; 
+        }
+        html[data-theme="dark"] .stats-card, body.dark-mode .stats-card { 
+            background: #1f2937; 
+            color: #f9fafb; 
+            border-color: #374151; 
+        }
+        html[data-theme="dark"] .team-card, body.dark-mode .team-card { 
+            background: #1f2937; 
+            color: #f9fafb; 
+            border-color: #374151; 
+        }
+        html[data-theme="dark"] .testimonial-card, body.dark-mode .testimonial-card { 
+            background: #1f2937; 
+            color: #f9fafb; 
+            border-color: #374151; 
+        }
+        html[data-theme="dark"] .cta-section, body.dark-mode .cta-section { 
+            background: linear-gradient(135deg, #1f2937, #374151); 
+        }
+        html[data-theme="dark"] .cta-title, body.dark-mode .cta-title { 
+            color: #f9fafb; 
+        }
+        html[data-theme="dark"] .cta-subtitle, body.dark-mode .cta-subtitle { 
+            color: #d1d5db; 
+        }
+        html[data-theme="dark"] footer, body.dark-mode footer { 
+            background: linear-gradient(135deg, #111827, #1f2937); 
+        }
+        
+        /* Light mode recovery styles */
+        html:not([data-theme="dark"]) body, body:not(.dark-mode) {
+            background: var(--secondary-gradient) !important;
+            color: var(--text-primary) !important;
+        }
+        html:not([data-theme="dark"]) .header, body:not(.dark-mode) .header {
+            background: rgba(255, 255, 255, 0.95) !important;
+            border-bottom-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        html:not([data-theme="dark"]) .navbar, body:not(.dark-mode) .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+        }
+        html:not([data-theme="dark"]) .value-card, body:not(.dark-mode) .value-card {
+            background: rgba(255, 255, 255, 0.9) !important;
+            color: var(--text-primary) !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        html:not([data-theme="dark"]) .glass, body:not(.dark-mode) .glass {
+            background: var(--glass-bg) !important;
+            border-color: var(--glass-border) !important;
+        }
+        html:not([data-theme="dark"]) .btn-primary, body:not(.dark-mode) .btn-primary {
+            background: var(--primary-gradient) !important;
+        }
+        html:not([data-theme="dark"]) .nav-link, body:not(.dark-mode) .nav-link {
+            color: var(--text-primary) !important;
+        }
+        html:not([data-theme="dark"]) .nav-link:hover, body:not(.dark-mode) .nav-link:hover {
+            color: #06b6d4 !important;
+        }
+        html:not([data-theme="dark"]) .hero-title, body:not(.dark-mode) .hero-title {
+            color: var(--text-primary) !important;
+        }
+        html:not([data-theme="dark"]) .hero-subtitle, body:not(.dark-mode) .hero-subtitle {
+            color: var(--text-secondary) !important;
+        }
+        html:not([data-theme="dark"]) .section-title, body:not(.dark-mode) .section-title {
+            color: var(--text-primary) !important;
+        }
+        html:not([data-theme="dark"]) .section-subtitle, body:not(.dark-mode) .section-subtitle {
+            color: var(--text-secondary) !important;
+        }
+        html:not([data-theme="dark"]) .stats-card, body:not(.dark-mode) .stats-card {
+            background: rgba(255, 255, 255, 0.9) !important;
+            color: var(--text-primary) !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        html:not([data-theme="dark"]) .team-card, body:not(.dark-mode) .team-card {
+            background: rgba(255, 255, 255, 0.9) !important;
+            color: var(--text-primary) !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        html:not([data-theme="dark"]) .testimonial-card, body:not(.dark-mode) .testimonial-card {
+            background: rgba(255, 255, 255, 0.9) !important;
+            color: var(--text-primary) !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        html:not([data-theme="dark"]) .cta-section, body:not(.dark-mode) .cta-section {
+            background: var(--primary-gradient) !important;
+        }
+        html:not([data-theme="dark"]) .cta-title, body:not(.dark-mode) .cta-title {
+            color: white !important;
+        }
+        html:not([data-theme="dark"]) .cta-subtitle, body:not(.dark-mode) .cta-subtitle {
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+        html:not([data-theme="dark"]) footer, body:not(.dark-mode) footer {
+            background: var(--dark-gradient) !important;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-gradient);
+            color: white;
+            padding: 4rem 2rem 2rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            grid-column: span 2;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand p {
+            color: #9ca3af;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary-gradient);
+            transform: translateY(-2px);
+        }
+
+        .footer-section h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #06b6d4;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            color: #9ca3af;
+            margin: 0;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-legal a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-legal a:hover {
+            color: #06b6d4;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @keyframes countUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links, .nav-actions {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .navbar {
+                padding: 0 1rem;
+                height: 70px;
+            }
+
+            .hero {
+                padding: 100px 1rem 60px;
+            }
+
+            .main-content {
+                padding: 0 1rem;
+            }
+
+            .footer-brand {
+                grid-column: span 1;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .cta-section {
+                padding: 3rem 1rem;
+            }
+
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .mobile-nav-links li {
+            margin-bottom: 1rem;
+        }
+
+        .mobile-nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 1.125rem;
+        }
+
+        .mobile-nav-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Scroll reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="logo-text">
+                    <h2 class="gradient-text">Rentify</h2>
+                    <p>PG • Hostel • Flat</p>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="list-property.html">List Property</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="login.html" class="glass" style="padding: 12px 20px; border-radius: 12px; text-decoration: none; color: var(--text-primary); font-weight: 500;">Login</a>
+                <a href="signup.html" class="btn-primary">Sign Up</a>
+                <button class="glass" id="dark-mode-toggle" title="Toggle dark mode" style="width:45px;height:45px;padding:0;display:flex;align-items:center;justify-content:center;">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+
+            <button class="mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobile-menu">
+            <ul class="mobile-nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="list-property.html">List Property</a></li>
+            </ul>
+            <div class="mobile-nav-actions">
+                <a href="login.html" class="glass" style="padding: 12px 20px; border-radius: 12px; text-decoration: none; color: var(--text-primary); font-weight: 500; text-align: center;">Login</a>
+                <a href="signup.html" class="btn-primary" style="text-align: center;">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="gradient-text">About Rentify</h1>
+            <p class="hero-subtitle">Your trusted partner in finding the perfect accommodation. We're revolutionizing the way students and professionals discover their ideal living spaces.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Mission Section -->
+        <section class="content-section reveal">
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1.5rem; color: var(--text-primary);">Our Mission</h2>
+                <p style="font-size: 1.25rem; color: var(--text-secondary); line-height: 1.7;">Rentify is built specifically to help students and working professionals find verified, affordable, and comfortable accommodations across India. Our mission is to provide transparency, ease of search, and reliable listings that you can trust.</p>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="content-section reveal">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number gradient-text" data-count="10000">0</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number gradient-text" data-count="5000">0</div>
+                    <div class="stat-label">Verified Properties</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number gradient-text" data-count="50">0</div>
+                    <div class="stat-label">Cities Covered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number gradient-text" data-count="99">0</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section class="content-section reveal">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-primary);">Our Core Values</h2>
+                <p style="font-size: 1.125rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">These principles guide everything we do at Rentify, ensuring we deliver the best experience for our users.</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Verified Listings</h3>
+                    <p>Every property undergoes thorough verification to ensure legitimacy and safety for our users.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3>User-First Design</h3>
+                    <p>Our platform is designed with intuitive filters and features that prioritize user experience.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Transparent Pricing</h3>
+                    <p>No hidden fees or surprises. We believe in complete transparency in pricing and reviews.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Secure Communication</h3>
+                    <p>Safe and secure communication channels between tenants and property owners.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="content-section reveal">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-primary);">Meet Our Team</h2>
+                <p style="font-size: 1.125rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">The passionate individuals working tirelessly to make your accommodation search effortless.</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name">Rajesh Kumar</h3>
+                        <p class="team-role">Founder & CEO</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Visionary leader with 10+ years in real estate technology.</p>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name">Priya Sharma</h3>
+                        <p class="team-role">CTO</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Tech expert ensuring our platform stays cutting-edge.</p>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name">Amit Patel</h3>
+                        <p class="team-role">Head of Operations</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Operations specialist ensuring smooth user experience.</p>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name">Sneha Singh</h3>
+                        <p class="team-role">Customer Success</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Dedicated to ensuring every user has an amazing experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verification Process Section -->
+        <section class="content-section reveal">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-primary);">How We Verify Properties</h2>
+                <p style="font-size: 1.125rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">Our comprehensive verification process ensures that every listing meets our high standards for safety and authenticity.</p>
+            </div>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Document Verification</h3>
+                    <p style="color: var(--text-secondary);">We verify property ownership documents, legal clearances, and owner identity to ensure legitimacy.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Physical Inspection</h3>
+                    <p style="color: var(--text-secondary);">Our team conducts on-site visits to verify property conditions, amenities, and safety features.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Quality Assessment</h3>
+                    <p style="color: var(--text-secondary);">We evaluate the property against our quality standards including cleanliness, safety, and basic amenities.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Continuous Monitoring</h3>
+                    <p style="color: var(--text-secondary);">Regular reviews and user feedback help us maintain quality standards and address any issues promptly.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="content-section reveal">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-primary);">Why Choose Rentify?</h2>
+                <p style="font-size: 1.125rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">We're not just another property listing platform. Here's what makes us different.</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock customer support to help you with any queries or issues you might face.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile First</h3>
+                    <p>Our platform is optimized for mobile devices, making it easy to search on the go.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Honest Reviews</h3>
+                    <p>Verified reviews from real tenants help you make informed decisions about your next home.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Personal Assistance</h3>
+                    <p>Dedicated relationship managers to help you throughout your accommodation search journey.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Find Your Perfect Home?</h2>
+                <p>Join thousands of satisfied users who found their ideal accommodation through Rentify.</p>
+                <a href="index.html" class="btn-secondary">Start Your Search</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h2 class="gradient-text">Rentify</h2>
+                            <p>Your trusted accommodation partner</p>
+                        </div>
+                    </a>
+                    <p>Making accommodation search simple and reliable for students and working professionals across India. Find your perfect home with confidence and ease.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="list-property.html">List Property</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Help Center</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Property Types</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">PG Accommodations</a></li>
+                        <li><a href="#">Student Hostels</a></li>
+                        <li><a href="#">Shared Apartments</a></li>
+                        <li><a href="#">Studio Apartments</a></li>
+                        <li><a href="#">Individual Rooms</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Customer Support</a></li>
+                        <li><a href="#">Safety Guidelines</a></li>
+                        <li><a href="#">Payment Help</a></li>
+                        <li><a href="#">Report Issue</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Rentify. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                    <a href="#">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        const header = document.getElementById('header');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        let isMenuOpen = false;
+
+        mobileToggle.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            mobileMenu.classList.toggle('active', isMenuOpen);
+            
+            // Change icon
+            const icon = mobileToggle.querySelector('i');
+            icon.className = isMenuOpen ? 'fas fa-times' : 'fas fa-bars';
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.remove('active');
+                mobileToggle.querySelector('i').className = 'fas fa-bars';
+            });
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Counter animation for stats
+        const countElements = document.querySelectorAll('[data-count]');
+        let hasAnimated = false;
+
+        const countObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !hasAnimated) {
+                    hasAnimated = true;
+                    countElements.forEach(el => {
+                        const target = parseInt(el.getAttribute('data-count'));
+                        const duration = 2000;
+                        const step = target / (duration / 16);
+                        let current = 0;
+
+                        const timer = setInterval(() => {
+                            current += step;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(timer);
+                            }
+                            
+                            if (target === 99) {
+                                el.textContent = Math.floor(current) + '%';
+                            } else if (target >= 1000) {
+                                el.textContent = Math.floor(current).toLocaleString() + '+';
+                            } else {
+                                el.textContent = Math.floor(current) + '+';
+                            }
+                        }, 16);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        countElements.forEach(el => {
+            countObserver.observe(el.parentElement);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add hover effects to cards
+        document.querySelectorAll('.value-card, .team-card, .stat-card, .process-step').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Parallax effect for hero background
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Add loading animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // Add click ripple effect to buttons
+        document.querySelectorAll('.btn-primary, .btn-secondary').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    background: rgba(255,255,255,0.3);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s ease-out;
+                    pointer-events: none;
+                `;
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add ripple animation to CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(2);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+    
+    <!-- Universal profile system -->
+<script src="assets/js/script.js" defer></script>
+</body>
+</html>

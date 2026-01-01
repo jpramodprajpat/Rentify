@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Property Details — Rentify</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#14b8a6',
+              secondary: '#06b6d4',
+              accent: '#3b82f6'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    .animate-slide-left {
+      animation: slideInLeft 0.6s ease-out forwards;
+    }
+
+    .animate-slide-right {
+      animation: slideInRight 0.6s ease-out forwards;
+    }
+
+    .animate-scale-in {
+      animation: scaleIn 0.5s ease-out forwards;
+    }
+
+    .delay-100 {
+      animation-delay: 0.1s;
+      opacity: 0;
+    }
+
+    .delay-200 {
+      animation-delay: 0.2s;
+      opacity: 0;
+    }
+
+    .delay-300 {
+      animation-delay: 0.3s;
+      opacity: 0;
+    }
+
+    .delay-400 {
+      animation-delay: 0.4s;
+      opacity: 0;
+    }
+
+    .slides {
+      display: flex;
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .slides img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    /* Custom scrollbar */
+    .custom-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 10px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #14b8a6;
+      border-radius: 10px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #0d9488;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div
+            class="w-10 h-10 bg-gradient-to-br from-teal-500 to-cyan-600 rounded-lg flex items-center justify-center text-white shadow-md group-hover:shadow-lg transition-all">
+            <i class="fas fa-home text-lg"></i>
+          </div>
+          <span
+            class="text-2xl font-bold bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent">Rentify</span>
+        </a>
+        <a href="index.html"
+          class="flex items-center gap-2 text-gray-700 hover:text-teal-600 font-medium transition-colors">
+          <i class="fas fa-arrow-left"></i>
+          <span class="hidden sm:inline">Back to Listings</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- BREADCRUMB -->
+    <nav class="flex items-center gap-2 text-sm text-gray-500 mb-6 opacity-0 animate-fade-up">
+      <a href="index.html" class="hover:text-teal-600 transition-colors">Home</a>
+      <i class="fas fa-chevron-right text-xs"></i>
+      <a href="index.html" class="hover:text-teal-600 transition-colors">Properties</a>
+      <i class="fas fa-chevron-right text-xs"></i>
+      <span id="breadcrumb-title" class="text-gray-900 font-medium">Property Details</span>
+    </nav>
+
+    <!-- IMAGE GALLERY -->
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-2 mb-8 opacity-0 animate-scale-in delay-100">
+      <!-- Main Image -->
+      <div class="lg:col-span-3 relative h-[400px] lg:h-[500px] rounded-2xl overflow-hidden bg-gray-900 shadow-xl">
+        <div class="slides h-full" id="modal-images"></div>
+        <button
+          class="absolute top-1/2 left-4 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-gray-900 hover:bg-white shadow-lg transition-all z-10 flex items-center justify-center"
+          onclick="prevSlide()">
+          <i class="fas fa-chevron-left text-sm"></i>
+        </button>
+        <button
+          class="absolute top-1/2 right-4 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-gray-900 hover:bg-white shadow-lg transition-all z-10 flex items-center justify-center"
+          onclick="nextSlide()">
+          <i class="fas fa-chevron-right text-sm"></i>
+        </button>
+        <div id="slider-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10"></div>
+        <button
+          class="absolute top-4 right-4 px-4 py-2 bg-white/90 hover:bg-white rounded-lg text-sm font-medium text-gray-900 shadow-lg transition-all z-10"
+          onclick="openFullscreen(propertyData?.images || [], 0)">
+          <i class="fas fa-expand mr-2"></i>View all photos
+        </button>
+      </div>
+
+      <!-- Thumbnail Grid -->
+      <div class="hidden lg:grid grid-rows-2 gap-2" id="thumbnail-grid">
+        <!-- Thumbnails will be inserted here -->
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- LEFT COLUMN - Main Content -->
+      <div class="lg:col-span-2 space-y-6">
+
+        <!-- TITLE & BASIC INFO -->
+        <div
+          class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8 opacity-0 animate-slide-left delay-200">
+          <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+            <div class="flex-1">
+              <h1 id="title" class="text-3xl sm:text-4xl font-bold text-gray-900 mb-3"></h1>
+              <div id="location" class="flex items-center gap-2 text-gray-600 mb-4">
+                <i class="fas fa-map-marker-alt text-teal-600"></i>
+                <span class="text-base"></span>
+              </div>
+              <div id="badges" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div class="text-right">
+              <div class="text-sm text-gray-500 font-medium mb-1">Monthly Rent</div>
+              <div id="price" class="text-4xl font-bold text-teal-600"></div>
+              <div class="text-sm text-gray-500 mt-1">+ maintenance</div>
+            </div>
+          </div>
+
+          <!-- Rating & Reviews Summary -->
+          <div class="flex flex-wrap items-center gap-6 pt-6 border-t border-gray-100">
+            <div class="flex items-center gap-2">
+              <div class="flex text-yellow-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <span id="rating-display" class="font-semibold text-gray-900">4.5</span>
+              <span class="text-gray-500">•</span>
+              <span id="reviews-count" class="text-gray-600">32 reviews</span>
+            </div>
+            <button onclick="scrollToReviews()"
+              class="text-teal-600 hover:text-teal-700 font-medium text-sm transition-colors">
+              Read all reviews
+            </button>
+          </div>
+        </div>
+
+        <!-- KEY FEATURES -->
+        <div
+          class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8 opacity-0 animate-slide-left delay-300">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">Property Highlights</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+              <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-users text-teal-600 text-xl"></i>
+              </div>
+              <div>
+                <div class="text-xs text-gray-500 uppercase font-medium">Gender</div>
+                <div id="gender-feature" class="text-base font-semibold text-gray-900"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+              <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-couch text-blue-600 text-xl"></i>
+              </div>
+              <div>
+                <div class="text-xs text-gray-500 uppercase font-medium">Capacity</div>
+                <div id="seats-feature" class="text-base font-semibold text-gray-900"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+              <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-star text-yellow-500 text-xl"></i>
+              </div>
+              <div>
+                <div class="text-xs text-gray-500 uppercase font-medium">Rating</div>
+                <div id="rating-feature" class="text-base font-semibold text-gray-900"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div
+          class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8 opacity-0 animate-slide-left delay-400">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">About this property</h2>
+          <p id="description" class="text-gray-600 leading-relaxed whitespace-pre-line"></p>
+        </div>
+
+        <!-- AMENITIES -->
+        <div
+          class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8 opacity-0 animate-slide-left delay-500">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">Amenities & Features</h2>
+          <div id="amenities" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- REVIEWS SECTION -->
+        <div id="reviews-section"
+          class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8 opacity-0 animate-slide-left delay-[600ms]">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">Guest Reviews</h2>
+            <div class="text-sm text-gray-500">
+              <span id="total-reviews">32</span> reviews
+            </div>
+          </div>
+
+          <!-- Rating Overview -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 pb-8 border-b border-gray-200">
+            <div
+              class="flex flex-col items-center justify-center p-6 bg-gradient-to-br from-teal-50 to-cyan-50 rounded-xl">
+              <div class="text-5xl font-bold text-teal-600 mb-2" id="avg-rating">4.5</div>
+              <div class="flex text-yellow-400 text-xl mb-2">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <div class="text-sm text-gray-600">Based on <span id="review-count">32</span> reviews</div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center gap-3">
+                <span class="text-sm font-medium text-gray-700 w-10">5★</span>
+                <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-teal-500 rounded-full" style="width: 70%"></div>
+                </div>
+                <span class="text-sm text-gray-600 w-8">22</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-sm font-medium text-gray-700 w-10">4★</span>
+                <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-teal-500 rounded-full" style="width: 20%"></div>
+                </div>
+                <span class="text-sm text-gray-600 w-8">6</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-sm font-medium text-gray-700 w-10">3★</span>
+                <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-teal-500 rounded-full" style="width: 10%"></div>
+                </div>
+                <span class="text-sm text-gray-600 w-8">3</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-sm font-medium text-gray-700 w-10">2★</span>
+                <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-gray-300 rounded-full" style="width: 0%"></div>
+                </div>
+                <span class="text-sm text-gray-600 w-8">1</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-sm font-medium text-gray-700 w-10">1★</span>
+                <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-gray-300 rounded-full" style="width: 0%"></div>
+                </div>
+                <span class="text-sm text-gray-600 w-8">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reviews List -->
+          <div id="reviews-list" class="space-y-6">
+            <!-- Reviews will be dynamically inserted here -->
+          </div>
+
+          <button id="load-more-reviews"
+            class="mt-6 w-full py-3 border-2 border-gray-300 rounded-xl font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
+            Show more reviews
+          </button>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN - Sidebar -->
+      <div class="lg:col-span-1">
+        <div class="sticky top-24 space-y-6">
+
+          <!-- BOOKING CARD -->
+          <div
+            class="bg-white rounded-2xl shadow-lg border border-gray-200 p-6 opacity-0 animate-slide-right delay-200">
+            <div class="flex items-center justify-between mb-6 pb-6 border-b border-gray-200">
+              <div>
+                <div class="text-3xl font-bold text-teal-600" id="sidebar-price"></div>
+                <div class="text-sm text-gray-500">per month</div>
+              </div>
+              <div class="text-right">
+                <div class="flex items-center gap-1 text-yellow-400 text-sm">
+                  <i class="fas fa-star"></i>
+                  <span class="text-gray-900 font-semibold" id="sidebar-rating">4.5</span>
+                </div>
+                <div class="text-xs text-gray-500" id="sidebar-reviews">32 reviews</div>
+              </div>
+            </div>
+
+            <div class="space-y-4 mb-6">
+              <button
+                class="w-full py-4 bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-xl font-bold hover:from-teal-600 hover:to-cyan-700 transition-all shadow-lg hover:shadow-xl"
+                onclick="openVisitModal()">
+                <i class="fas fa-calendar-check mr-2"></i>Schedule a Visit
+              </button>
+              <button
+                class="w-full py-4 border-2 border-teal-600 text-teal-600 rounded-xl font-bold hover:bg-teal-50 transition-colors"
+                onclick="callOwner()">
+                <i class="fas fa-phone mr-2"></i>Contact Owner
+              </button>
+            </div>
+
+            <div class="text-xs text-gray-500 text-center">
+              <i class="fas fa-shield-alt mr-1"></i>Your information is secure
+            </div>
+          </div>
+
+          <!-- PROPERTY INFO -->
+          <div
+            class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 opacity-0 animate-slide-right delay-300">
+            <h3 class="text-lg font-bold text-gray-900 mb-4">Property Details</h3>
+            <div class="space-y-3">
+              <div class="flex justify-between py-3 border-b border-gray-100">
+                <span class="text-gray-600 flex items-center gap-2">
+                  <i class="fas fa-venus-mars w-4 text-teal-600"></i>Gender
+                </span>
+                <span id="gender" class="font-semibold text-gray-900"></span>
+              </div>
+              <div class="flex justify-between py-3 border-b border-gray-100">
+                <span class="text-gray-600 flex items-center gap-2">
+                  <i class="fas fa-chair w-4 text-teal-600"></i>Availability
+                </span>
+                <span id="seats" class="font-semibold text-gray-900"></span>
+              </div>
+              <div class="flex justify-between py-3">
+                <span class="text-gray-600 flex items-center gap-2">
+                  <i class="fas fa-star w-4 text-yellow-400"></i>Rating
+                </span>
+                <span id="rating" class="font-semibold text-gray-900"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- OWNER CONTACT -->
+          <div
+            class="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl border border-gray-200 p-6 opacity-0 animate-slide-right delay-400">
+            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+              <i class="fas fa-user-circle text-teal-600"></i>
+              Property Owner
+            </h3>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 p-3 bg-white rounded-lg">
+                <i class="fas fa-user text-teal-600 w-4"></i>
+                <span id="contact-name" class="text-sm font-medium text-gray-900">Property Owner</span>
+              </div>
+              <div class="flex items-center gap-3 p-3 bg-white rounded-lg">
+                <i class="fas fa-phone text-teal-600 w-4"></i>
+                <span id="contact-phone" class="text-sm font-medium text-gray-900 flex-1">+91 98765 43210</span>
+                <button class="text-xs font-semibold text-teal-600 hover:text-teal-700"
+                  onclick="copyPhone()">Copy</button>
+              </div>
+              <div class="flex items-center gap-3 p-3 bg-white rounded-lg">
+                <i class="fas fa-envelope text-teal-600 w-4"></i>
+                <span id="contact-email" class="text-sm font-medium text-gray-900 truncate">owner@rentify.com</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SHARE -->
+          <div
+            class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 opacity-0 animate-slide-right delay-500">
+            <h3 class="text-lg font-bold text-gray-900 mb-4">Share this property</h3>
+            <div class="flex gap-3">
+              <button class="flex-1 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                <i class="fab fa-facebook-f"></i>
+              </button>
+              <button class="flex-1 py-3 bg-sky-500 text-white rounded-lg hover:bg-sky-600 transition-colors">
+                <i class="fab fa-twitter"></i>
+              </button>
+              <button class="flex-1 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                <i class="fab fa-whatsapp"></i>
+              </button>
+              <button class="flex-1 py-3 bg-gray-700 text-white rounded-lg hover:bg-gray-800 transition-colors"
+                onclick="copyLink()">
+                <i class="fas fa-link"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FULLSCREEN VIEWER -->
+  <div id="fullscreen-viewer" class="hidden fixed inset-0 bg-black z-[9999]">
+    <button
+      class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl transition-all z-10"
+      onclick="closeFullscreen()">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="relative w-full h-full flex items-center justify-center">
+      <div class="slides h-full w-full" id="fullscreen-images"></div>
+      <button
+        class="absolute top-1/2 left-4 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl transition-all z-10"
+        onclick="prevFullscreenSlide()">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button
+        class="absolute top-1/2 right-4 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl transition-all z-10"
+        onclick="nextFullscreenSlide()">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- VISIT MODAL -->
+  <div id="visit-modal"
+    class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-[9998] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl overflow-hidden shadow-2xl">
+      <div class="bg-gradient-to-r from-teal-500 to-cyan-600 text-white p-6">
+        <div class="flex justify-between items-start">
+          <div>
+            <h2 id="visit-property-title" class="text-xl font-bold mb-1">Schedule a Visit</h2>
+            <p id="visit-contact-name" class="text-sm text-teal-50">
+              <i class="fas fa-user mr-1"></i> Property Owner
+            </p>
+          </div>
+          <button class="text-white hover:bg-white/20 w-8 h-8 rounded-full transition-colors"
+            onclick="closeVisitModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="visit-form" class="p-6 space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Select Date</label>
+          <input type="date" id="visit-date"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Preferred Time</label>
+          <select id="visit-time"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+            <option value="">Select time slot</option>
+            <option>10:00 AM – 12:00 PM</option>
+            <option>12:00 PM – 2:00 PM</option>
+            <option>2:00 PM – 4:00 PM</option>
+            <option>4:00 PM – 6:00 PM</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Your Name</label>
+          <input type="text" id="visit-name" placeholder="Enter your full name"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number</label>
+          <input type="tel" id="visit-phone" placeholder="10-digit mobile number"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+        </div>
+
+        <button
+          class="w-full py-4 bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-lg font-bold hover:from-teal-600 hover:to-cyan-700 transition-all shadow-lg"
+          onclick="confirmVisit()">
+          Confirm Visit Request
+        </button>
+      </div>
+
+      <div id="visit-success" class="hidden p-12 text-center">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-check text-green-600 text-2xl"></i>
+        </div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">Request Sent!</h2>
+        <p class="text-gray-600 mb-6">The property owner will contact you shortly to confirm your visit.</p>
+        <button
+          class="px-8 py-3 bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-lg font-bold hover:from-teal-600 hover:to-cyan-700 transition-all"
+          onclick="closeVisitModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-white mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div
+              class="w-8 h-8 bg-gradient-to-br from-teal-500 to-cyan-600 rounded-lg flex items-center justify-center">
+              <i class="fas fa-home"></i>
+            </div>
+            <span class="text-xl font-bold">Rentify</span>
+          </div>
+          <p class="text-gray-400 text-sm">Making accommodation search simple and reliable for students and
+            professionals.</p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="index.html" class="hover:text-teal-500 transition-colors">Home</a></li>
+            <li><a href="index.html#about" class="hover:text-teal-500 transition-colors">About</a></li>
+            <li><a href="index.html#contact" class="hover:text-teal-500 transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Properties</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-teal-500 transition-colors">PG Accommodations</a></li>
+            <li><a href="#" class="hover:text-teal-500 transition-colors">Student Hostels</a></li>
+            <li><a href="#" class="hover:text-teal-500 transition-colors">Apartments</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Connect</h4>
+          <div class="flex gap-3">
+            <a href="#"
+              class="w-9 h-9 bg-gray-800 hover:bg-teal-600 rounded-lg flex items-center justify-center transition-colors">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#"
+              class="w-9 h-9 bg-gray-800 hover:bg-teal-600 rounded-lg flex items-center justify-center transition-colors">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#"
+              class="w-9 h-9 bg-gray-800 hover:bg-teal-600 rounded-lg flex items-center justify-center transition-colors">
+              <i class="fab fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-6 text-center text-sm text-gray-400">
+        © 2025 Rentify. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCROLL TO TOP -->
+  <button id="scrollTop"
+    class="hidden fixed bottom-6 right-6 w-12 h-12 bg-teal-600 hover:bg-teal-700 text-white rounded-full shadow-lg items-center justify-center transition-all z-40">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script>
+    /* GLOBAL VARS */
+    const q = new URLSearchParams(window.location.search);
+    const propertyId = q.get("id");
+    let currentSlide = 0;
+    let currentFullscreenSlide = 0;
+    let autoSlideInterval;
+    let propertyData = null;
+    let displayedReviews = 3;
+
+    if (!propertyId) {
+      alert("Invalid Property");
+      location.href = "index.html";
+    }
+
+    /* FAKE REVIEWS DATA */
+    const fakeReviews = [
+      {
+        name: "Rahul Sharma",
+        avatar: "RS",
+        rating: 5,
+        date: "2 weeks ago",
+        comment: "Excellent property with great amenities. The owner is very cooperative and the locality is peaceful. Highly recommended for students and working professionals.",
+        helpful: 12
+      },
+      {
+        name: "Priya Patel",
+        avatar: "PP",
+        rating: 5,
+        date: "1 month ago",
+        comment: "Amazing place! Very clean and well-maintained. The wifi speed is excellent and the food quality is really good. Worth every penny!",
+        helpful: 8
+      },
+      {
+        name: "Amit Kumar",
+        avatar: "AK",
+        rating: 4,
+        date: "1 month ago",
+        comment: "Good property overall. Location is convenient with easy access to public transport. Only minor issue is parking space during peak hours.",
+        helpful: 5
+      },
+      {
+        name: "Sneha Reddy",
+        avatar: "SR",
+        rating: 5,
+        date: "2 months ago",
+        comment: "Wonderful experience! The rooms are spacious and well-ventilated. The security is top-notch and I feel very safe here. Definitely recommend to girls looking for PG.",
+        helpful: 15
+      },
+      {
+        name: "Vijay Singh",
+        avatar: "VS",
+        rating: 4,
+        date: "2 months ago",
+        comment: "Nice place with all basic amenities. The location is close to my office which makes commuting easy. Management is responsive to any issues.",
+        helpful: 6
+      },
+      {
+        name: "Neha Gupta",
+        avatar: "NG",
+        rating: 5,
+        date: "3 months ago",
+        comment: "Excellent accommodation! Very hygienic and the staff is friendly. The common areas are well-maintained and there's a good community vibe here.",
+        helpful: 10
+      },
+      {
+        name: "Karthik Iyer",
+        avatar: "KI",
+        rating: 3,
+        date: "3 months ago",
+        comment: "Decent property but could improve on maintenance. The rent is reasonable for the location though. Overall satisfactory experience.",
+        helpful: 3
+      },
+      {
+        name: "Anjali Desai",
+        avatar: "AD",
+        rating: 5,
+        date: "4 months ago",
+        comment: "Perfect place for working women! Very safe locality, close to markets and metro station. The owner is very understanding and helpful.",
+        helpful: 11
+      }
+    ];
+
+    /* LOAD PROPERTY */
+    async function loadProperty() {
+      try {
+        const res = await fetch(`/api/properties/${propertyId}`);
+        const data = await res.json();
+        const p = data.item;
+
+        if (!p) {
+          alert("Property not found");
+          location.href = "index.html";
+          return;
+        }
+
+        propertyData = {
+          id: p._id,
+          title: p.title,
+          type: p.type,
+          price: p.rent,
+          location: [p.address, p.city, p.pincode].filter(Boolean).join(", "),
+          gender: p.gender || "Any",
+          totalSeats: p.totalSeats ?? "-",
+          availableSeats: p.availableSeats ?? "-",
+
+          amenities: p.amenities || [],
+          images: p.images?.length ? p.images : ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"],
+          description: p.description || "No description provided.",
+          rating: (4 + Math.random()).toFixed(1),
+          reviews: Math.floor(Math.random() * 50) + 10,
+          contactName: p.contactName || "Property Owner",
+          contactPhone: p.contactPhone || "+91 98765 43210",
+          contactEmail: p.contactEmail || "owner@rentify.com"
+        };
+
+        render(propertyData);
+        renderReviews();
+      } catch (err) {
+        console.error("Failed to load property:", err);
+        alert("Failed to load property data");
+        location.href = "index.html";
+      }
+    }
+
+    /* RENDER PROPERTY */
+    function render(p) {
+      document.title = `${p.title} — Rentify`;
+
+      document.getElementById("breadcrumb-title").innerText = p.title;
+      document.getElementById("title").innerText = p.title;
+      document.querySelector("#location span").innerText = p.location;
+      document.getElementById("price").innerText = `₹${p.price.toLocaleString()}`;
+      document.getElementById("sidebar-price").innerText = `₹${p.price.toLocaleString()}`;
+      document.getElementById("description").innerText = p.description;
+
+      document.getElementById("gender").innerText = p.gender;
+      document.getElementById("seats").innerText = `${p.availableSeats}/${p.totalSeats}`;
+      document.getElementById("rating").innerHTML = `⭐ ${p.rating}`;
+      document.getElementById("sidebar-rating").innerText = p.rating;
+      document.getElementById("sidebar-reviews").innerText = `${p.reviews} reviews`;
+      document.getElementById("rating-display").innerText = p.rating;
+      document.getElementById("reviews-count").innerText = `${p.reviews} reviews`;
+      document.getElementById("total-reviews").innerText = p.reviews;
+      document.getElementById("avg-rating").innerText = p.rating;
+      document.getElementById("review-count").innerText = p.reviews;
+
+      document.getElementById("gender-feature").innerText = p.gender;
+      document.getElementById("seats-feature").innerText = `${p.availableSeats}/${p.totalSeats}`;
+      document.getElementById("rating-feature").innerText = `⭐ ${p.rating}`;
+
+      document.getElementById("contact-name").innerText = p.contactName;
+      document.getElementById("contact-phone").innerText = p.contactPhone;
+      document.getElementById("contact-email").innerText = p.contactEmail;
+
+      const badges = document.getElementById("badges");
+      badges.innerHTML = `
+    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-teal-100 text-teal-700 rounded-full text-sm font-semibold">
+      <i class="fas fa-home text-xs"></i>${p.type.toUpperCase()}
+    </span>
+    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-green-100 text-green-700 rounded-full text-sm font-semibold">
+      <i class="fas fa-shield-alt text-xs"></i>Verified
+    </span>
+    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">
+      <i class="fas fa-bolt text-xs"></i>Quick Booking
+    </span>
+  `;
+
+      setupSlider(p.images);
+      setupThumbnails(p.images);
+
+      const amenitiesContainer = document.getElementById("amenities");
+      amenitiesContainer.innerHTML = '';
+      if (p.amenities.length === 0) {
+        amenitiesContainer.innerHTML = '<p class="text-gray-500 col-span-2">No amenities listed</p>';
+      } else {
+        p.amenities.forEach((amenity, index) => {
+          const div = document.createElement("div");
+          div.className = "flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors";
+          div.innerHTML = `
+        <div class="w-8 h-8 bg-teal-100 rounded-lg flex items-center justify-center flex-shrink-0">
+          <i class="fas fa-check text-teal-600 text-sm"></i>
+        </div>
+        <span class="text-sm font-medium text-gray-700">${amenity}</span>
+      `;
+          amenitiesContainer.appendChild(div);
+        });
+      }
+
+      document.getElementById("visit-property-title").innerText = p.title;
+      document.getElementById("visit-contact-name").innerHTML = `<i class="fas fa-user mr-1"></i> ${p.contactName}`;
+    }
+
+    /* RENDER REVIEWS */
+    function renderReviews() {
+      const container = document.getElementById("reviews-list");
+      container.innerHTML = '';
+
+      const reviewsToShow = fakeReviews.slice(0, displayedReviews);
+
+      reviewsToShow.forEach((review, index) => {
+        const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+        const reviewDiv = document.createElement("div");
+        reviewDiv.className = "border-b border-gray-100 pb-6 last:border-0";
+        reviewDiv.innerHTML = `
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-teal-500 to-cyan-600 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">
+          ${review.avatar}
+        </div>
+        <div class="flex-1">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <div class="font-semibold text-gray-900">${review.name}</div>
+              <div class="text-sm text-gray-500">${review.date}</div>
+            </div>
+            <div class="flex text-yellow-400 text-sm">
+              ${stars}
+            </div>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-3">${review.comment}</p>
+          <button class="text-sm text-gray-500 hover:text-gray-700 transition-colors">
+            <i class="far fa-thumbs-up mr-1"></i>Helpful (${review.helpful})
+          </button>
+        </div>
+      </div>
+    `;
+        container.appendChild(reviewDiv);
+      });
+
+      const loadMoreBtn = document.getElementById("load-more-reviews");
+      if (displayedReviews >= fakeReviews.length) {
+        loadMoreBtn.style.display = 'none';
+      } else {
+        loadMoreBtn.style.display = 'block';
+      }
+    }
+
+    document.getElementById("load-more-reviews").addEventListener("click", function () {
+      displayedReviews += 3;
+      renderReviews();
+    });
+
+    /* IMAGE SLIDER */
+    function setupSlider(images) {
+      const slides = document.getElementById("modal-images");
+      const dots = document.getElementById("slider-dots");
+
+      slides.innerHTML = "";
+      dots.innerHTML = "";
+
+      images.forEach((src, index) => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `Property Image ${index + 1}`;
+        img.className = "cursor-pointer";
+        img.onclick = () => openFullscreen(images, index);
+        slides.appendChild(img);
+
+        const dot = document.createElement("span");
+        dot.className = "w-2 h-2 bg-white/60 rounded-full cursor-pointer hover:bg-white transition-all";
+        dot.onclick = () => goToSlide(index);
+        dots.appendChild(dot);
+      });
+
+      updateSlider();
+      startAutoSlide();
+    }
+
+    function setupThumbnails(images) {
+      const grid = document.getElementById("thumbnail-grid");
+      grid.innerHTML = "";
+
+      const thumbsToShow = images.slice(1, 3);
+      thumbsToShow.forEach((src, index) => {
+        const div = document.createElement("div");
+        div.className = "relative h-full rounded-xl overflow-hidden cursor-pointer group";
+        div.onclick = () => goToSlide(index + 1);
+        div.innerHTML = `
+      <img src="${src}" alt="Thumbnail" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+      <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors"></div>
+    `;
+        grid.appendChild(div);
+      });
+    }
+
+    function updateSlider() {
+      const slides = document.getElementById("modal-images");
+      const dots = document.querySelectorAll("#slider-dots span");
+
+      slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+      dots.forEach((d, i) => {
+        if (i === currentSlide) {
+          d.classList.remove("w-2", "bg-white/60");
+          d.classList.add("w-6", "bg-white");
+        } else {
+          d.classList.remove("w-6", "bg-white");
+          d.classList.add("w-2", "bg-white/60");
+        }
+      });
+    }
+
+    function nextSlide() {
+      const total = document.getElementById("modal-images").children.length;
+      currentSlide = (currentSlide + 1) % total;
+      updateSlider();
+      resetAutoSlide();
+    }
+
+    function prevSlide() {
+      const total = document.getElementById("modal-images").children.length;
+      currentSlide = (currentSlide - 1 + total) % total;
+      updateSlider();
+      resetAutoSlide();
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateSlider();
+      resetAutoSlide();
+    }
+
+    function startAutoSlide() {
+      clearInterval(autoSlideInterval);
+      autoSlideInterval = setInterval(nextSlide, 5000);
+    }
+
+    function resetAutoSlide() {
+      startAutoSlide();
+    }
+
+    /* FULLSCREEN VIEWER */
+    function openFullscreen(images, startIndex = 0) {
+      const container = document.getElementById("fullscreen-images");
+      container.innerHTML = "";
+
+      images.forEach(src => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "Property Image";
+        img.className = "w-full h-full object-contain";
+        container.appendChild(img);
+      });
+
+      currentFullscreenSlide = startIndex;
+      updateFullscreenSlider();
+
+      document.getElementById("fullscreen-viewer").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeFullscreen() {
+      document.getElementById("fullscreen-viewer").classList.add("hidden");
+      document.body.style.overflow = "auto";
+    }
+
+    function updateFullscreenSlider() {
+      const slides = document.getElementById("fullscreen-images");
+      slides.style.transform = `translateX(-${currentFullscreenSlide * 100}%)`;
+    }
+
+    function nextFullscreenSlide() {
+      const total = document.getElementById("fullscreen-images").children.length;
+      currentFullscreenSlide = (currentFullscreenSlide + 1) % total;
+      updateFullscreenSlider();
+    }
+
+    function prevFullscreenSlide() {
+      const total = document.getElementById("fullscreen-images").children.length;
+      currentFullscreenSlide = (currentFullscreenSlide - 1 + total) % total;
+      updateFullscreenSlider();
+    }
+
+    /* VISIT MODAL */
+    function openVisitModal() {
+      const userStr = localStorage.getItem('rentify_user');
+      if (!userStr) {
+        alert('Please login to book a visit');
+        localStorage.setItem('redirect_after_login', window.location.href);
+        setTimeout(() => window.location.href = 'login.html', 400);
+        return;
+      }
+
+      document.getElementById("visit-modal").classList.remove("hidden");
+      document.getElementById("visit-form").classList.remove("hidden");
+      document.getElementById("visit-success").classList.add("hidden");
+
+      document.getElementById("visit-date").value = "";
+      document.getElementById("visit-time").value = "";
+      document.getElementById("visit-name").value = "";
+      document.getElementById("visit-phone").value = "";
+    }
+
+    function closeVisitModal() {
+      document.getElementById("visit-modal").classList.add("hidden");
+      document.body.style.overflow = "auto";
+    }
+
+    function confirmVisit() {
+      const date = document.getElementById("visit-date").value;
+      const time = document.getElementById("visit-time").value;
+      const name = document.getElementById("visit-name").value;
+      const phone = document.getElementById("visit-phone").value;
+
+      if (!date || !time || !name || !phone) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      console.log("Visit Request:", { propertyId: propertyData?.id, date, time, name, phone });
+
+      document.getElementById("visit-form").classList.add("hidden");
+      document.getElementById("visit-success").classList.remove("hidden");
+    }
+
+    /* ACTIONS */
+    function copyPhone() {
+      const phone = document.getElementById("contact-phone")?.innerText;
+      if (!phone) return;
+      navigator.clipboard?.writeText(phone).then(() => {
+        alert("Phone number copied!");
+      });
+    }
+
+    function callOwner() {
+      const phone = document.getElementById("contact-phone")?.innerText;
+      if (phone) window.location.href = `tel:${phone}`;
+    }
+
+    function copyLink() {
+      navigator.clipboard?.writeText(window.location.href).then(() => {
+        alert("Link copied to clipboard!");
+      });
+    }
+
+    function scrollToReviews() {
+      document.getElementById("reviews-section").scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* SCROLL TO TOP */
+    window.addEventListener('scroll', function () {
+      const scrollTop = document.getElementById('scrollTop');
+      if (window.pageYOffset > 300) {
+        scrollTop.classList.remove('hidden');
+        scrollTop.classList.add('flex');
+      } else {
+        scrollTop.classList.add('hidden');
+        scrollTop.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('scrollTop').addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* KEYBOARD NAVIGATION */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeFullscreen();
+        closeVisitModal();
+      }
+      const fullscreenActive = !document.getElementById('fullscreen-viewer').classList.contains('hidden');
+      if (e.key === 'ArrowLeft') {
+        fullscreenActive ? prevFullscreenSlide() : prevSlide();
+      }
+      if (e.key === 'ArrowRight') {
+        fullscreenActive ? nextFullscreenSlide() : nextSlide();
+      }
+    });
+
+    /* MODAL OVERLAY DISMISSAL */
+    document.getElementById('visit-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeVisitModal();
+    });
+
+    document.getElementById('fullscreen-viewer').addEventListener('click', function (e) {
+      if (e.target === this) closeFullscreen();
+    });
+
+    /* INITIALIZE */
+    document.addEventListener('DOMContentLoaded', function () {
+      loadProperty();
+
+      const slider = document.getElementById("modal-images");
+      if (slider) {
+        slider.parentElement.addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
+        slider.parentElement.addEventListener('mouseleave', startAutoSlide);
+      }
+    });
+  </script>
+
+</body>
+
+</html>

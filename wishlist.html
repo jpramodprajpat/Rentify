@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist — Rentify</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Keep base styles only -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <style>
+    /* ===============================
+       WISHLIST – FINAL CLEAN UI
+       =============================== */
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f8fafc, #eef2ff);
+      color: #0f172a;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .back-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: linear-gradient(135deg,#14b8a6,#06b6d4);
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(20,184,166,0.25);
+    }
+
+    /* HERO */
+    .page-hero {
+      max-width: 1200px;
+      margin: auto;
+      padding: 50px 20px 30px;
+      text-align: center;
+    }
+
+    .page-hero h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg,#14b8a6,#3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-hero p {
+      color: #64748b;
+      margin-top: 6px;
+    }
+
+    /* SHELL */
+    .wishlist-shell {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 20px 80px;
+    }
+
+    /* GRID – FIXED CARD WIDTH (KEY FIX) */
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 340px));
+      justify-content: center;
+      gap: 28px;
+    }
+
+    /* CARD */
+    .property-card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .property-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+    }
+
+    /* IMAGE */
+    .property-image {
+      position: relative;
+      height: 200px;
+    }
+
+    .property-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .property-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #14b8a6;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .property-favorite {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+
+    /* CONTENT */
+    .property-content {
+      padding: 18px;
+    }
+
+    .property-price {
+      font-size: 22px;
+      font-weight: 800;
+      color: #14b8a6;
+    }
+
+    .property-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 6px 0;
+    }
+
+    .property-location {
+      font-size: 14px;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .property-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .feature-tag {
+      background: #f1f5f9;
+      color: #475569;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* ACTIONS */
+    .property-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .property-actions button,
+    .property-actions a {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      border: 2px solid #ef4444;
+      color: #ef4444;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-solid {
+      background: linear-gradient(135deg,#14b8a6,#06b6d4);
+      color: white;
+    }
+
+    /* EMPTY STATE */
+    .wishlist-empty {
+      grid-column: 1 / -1;
+      max-width: 520px;
+      margin: auto;
+      background: white;
+      border-radius: 20px;
+      padding: 70px 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .wishlist-empty h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .wishlist-empty p {
+      color: #64748b;
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-container">
+   
+    <a class="back-btn" href="index.html">← Back to Home</a>
+  </div>
+</header>
+
+<main>
+
+
+  <div class="wishlist-shell">
+    <h2 id="wishlist-count">Your Wishlist</h2>
+    <div class="properties-grid" id="wishlist-grid"></div>
+  </div>
+</main>
+
+<script>
+  const wishlistKey = 'rentify_wishlist';
+
+  function getWishlist(){
+    try { return JSON.parse(localStorage.getItem(wishlistKey) || '[]'); }
+    catch(e){ return []; }
+  }
+
+  function saveWishlist(items){
+    localStorage.setItem(wishlistKey, JSON.stringify(items));
+  }
+
+  function renderWishlist(){
+    const grid = document.getElementById('wishlist-grid');
+    const items = getWishlist();
+    document.getElementById('wishlist-count').innerText =
+      `Your Wishlist (${items.length})`;
+
+    if (!items.length){
+      grid.innerHTML = `
+        <div class="wishlist-empty">
+          <div style="font-size:46px;color:#e5e7eb;margin-bottom:16px;">
+            <i class="fas fa-heart-broken"></i>
+          </div>
+          <h3>No favorites yet</h3>
+          <p>Tap the heart on any property to save it here.</p>
+          <a href="index.html" class="btn-solid">Browse Properties</a>
+        </div>`;
+      return;
+    }
+
+    const fallback = 'assets/img/placeholder.svg';
+
+    grid.innerHTML = items.map(p => `
+      <div class="property-card">
+        <div class="property-image">
+          <img src="${p.image || fallback}" onerror="this.src='${fallback}'">
+          <div class="property-badge">${(p.type||'').toUpperCase()}</div>
+          <div class="property-favorite">
+            <i class="fas fa-heart" style="color:#ef4444;"></i>
+          </div>
+        </div>
+
+        <div class="property-content">
+          <div class="property-price">₹${(p.price||0).toLocaleString()}/month</div>
+          <div class="property-title">${p.title || ''}</div>
+          <div class="property-location">
+            <i class="fas fa-map-marker-alt"></i>${p.location || ''}
+          </div>
+
+          <div class="property-features">
+            ${(p.features||[]).slice(0,4).map(f =>
+              `<span class="feature-tag">${f}</span>`
+            ).join('')}
+          </div>
+
+          <div class="property-actions">
+            <button class="btn-outline" data-remove="${p.id}">Remove</button>
+            <a class="btn-solid" href="index.html">Browse More</a>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    grid.querySelectorAll('[data-remove]').forEach(btn => {
+      btn.onclick = () => {
+        const id = btn.dataset.remove;
+        saveWishlist(getWishlist().filter(i => i.id != id));
+        renderWishlist();
+      };
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!localStorage.getItem('rentify_user')) {
+      localStorage.setItem('redirect_after_login','wishlist.html');
+      window.location.href = 'login.html';
+      return;
+    }
+    renderWishlist();
+  });
+</script>
+
+</body>
+</html>

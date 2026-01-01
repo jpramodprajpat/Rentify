@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rentify - Property Owner Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="assets/js/ui.js" defer></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #2d3748;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            padding: 20px 0;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 0 20px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 5px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: #9ca3af;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-right: 3px solid transparent;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-right-color: #f59e0b;
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+            background: #f8fafc;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 20px 30px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #f59e0b;
+            border: 2px solid #f59e0b;
+        }
+
+        .btn-outline:hover {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 30px;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: #1a202c;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Property Card */
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .property-image {
+            height: 200px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            position: relative;
+        }
+
+        .property-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .property-info {
+            padding: 20px;
+        }
+
+        .property-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 10px;
+        }
+
+        .property-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .property-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: #f59e0b;
+            margin-bottom: 15px;
+        }
+
+        .property-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 12px;
+            border-radius: 6px;
+        }
+
+        /* Table Styles */
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .table-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px 25px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #374151;
+            font-size: 14px;
+        }
+
+        td {
+            color: #4b5563;
+        }
+
+        /* Forms */
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #f59e0b;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Photo Gallery */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .photo-item {
+            position: relative;
+            background: #f1f5f9;
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #cbd5e0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .photo-item:hover {
+            border-color: #f59e0b;
+            background: #fef3c7;
+        }
+
+        .photo-item.has-image {
+            border: none;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .photo-delete {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 15px;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        .close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #9ca3af;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        /* Chat styles removed */
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 250px;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .property-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Simple auth gate to protect owner/admin panel
+        (function(){
+          const u = localStorage.getItem('rentify_user');
+          if(!u){
+            localStorage.setItem('redirect_after_login','property_admin.html');
+            window.location.replace('login.html');
+            return;
+          }
+          const user = JSON.parse(u);
+          if(!(user.role === 'owner' || user.role === 'admin')){
+            alert('Access denied. Owner/Admin only.');
+            window.location.replace('index.html');
+          }
+        })();
+    </script>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div>
+                    <div class="logo-text">Rentify</div>
+                    <div style="color: #9ca3af; font-size: 12px;">Property Owner</div>
+                </div>
+            </a>
+        </div>
+
+        <ul class="sidebar-nav">
+            <li class="nav-item">
+                <a href="#" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-section="properties">
+                    <i class="fas fa-building"></i>
+                    <span>My Properties</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-section="add-property">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Add Property</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-section="students">
+                    <i class="fas fa-users"></i>
+                    <span>Student Tenants</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-section="bookings">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Bookings</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-section="photos">
+                    <i class="fas fa-images"></i>
+                    <span>Photo Gallery</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-section="earnings">
+                    <i class="fas fa-rupee-sign"></i>
+                    <span>Earnings</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-section="support">
+                    <i class="fas fa-headset"></i>
+                    <span>Contact Support</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <h1 class="header-title" id="page-title">Dashboard</h1>
+            <div class="header-actions">
+                <button class="btn btn-outline" onclick="window.location.href='membership.html'">
+                    <i class="fas fa-gem"></i>
+                    Membership
+                </button>
+                <button class="btn btn-success" onclick="window.location.href='index.html'">
+                    <i class="fas fa-external-link-alt"></i>
+                    View Public Site
+                </button>
+                <button class="btn btn-outline" onclick="openContactModal()">
+                    <i class="fas fa-phone"></i>
+                    Contact Admin
+                </button>
+                <button class="btn btn-primary">
+                    <i class="fas fa-user"></i>
+                    Profile
+                </button>
+            </div>
+        </div>
+
+        <div class="content">
+            <div id="membership-banner" style="display:none;margin-bottom:20px;padding:14px 16px;border-radius:12px;border:1px solid #e5e7eb;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <div id="membership-banner-text" style="color:#374151"></div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-outline" onclick="window.location.href='membership.html'">Manage Membership</button>
+              </div>
+            </div>
+            <!-- Dashboard Section -->
+            <div class="content-section active" id="dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Total Properties</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Current Tenants</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Pending Bookings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <div class="stat-number">₹1,45,000</div>
+                        <div class="stat-label">Monthly Earnings</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Recent Activities</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Property</th>
+                                <th>Student</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>New Booking Request</td>
+                                <td>Boys PG - Mansarovar</td>
+                                <td>Rahul Kumar</td>
+                                <td>2 hours ago</td>
+                                <td><span class="property-status status-pending">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>Payment Received</td>
+                                <td>Girls Hostel - Vaishali</td>
+                                <td>Priya Sharma</td>
+                                <td>1 day ago</td>
+                                <td><span class="property-status status-active">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Property View</td>
+                                <td>Studio Apartment - C-Scheme</td>
+                                <td>Amit Gupta</td>
+                                <td>2 days ago</td>
+                                <td><span class="property-status status-active">Viewed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- My Properties Section -->
+            <div class="content-section" id="properties">
+                <div class="property-grid">
+                    <div class="property-card">
+                        <div class="property-image">
+                            <i class="fas fa-home"></i>
+                            <span class="property-status status-active">Active</span>
+                        </div>
+                        <div class="property-info">
+                            <h3 class="property-title">Premium Boys PG near IT Park</h3>
+                            <div class="property-details">
+                                <span><i class="fas fa-map-marker-alt"></i> Mansarovar, Jaipur</span>
+                                <span><i class="fas fa-bed"></i> 4 Rooms</span>
+                                <span><i class="fas fa-users"></i> 3/4 Occupied</span>
+                            </div>
+                            <div class="property-price">₹12,000/month</div>
+                            <div class="property-actions">
+                                <button class="btn btn-small btn-primary" onclick="editProperty(1)">Edit</button>
+                                <button class="btn btn-small btn-outline">View Details</button>
+                                <button class="btn btn-small btn-success">Photos</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="property-card">
+                        <div class="property-image">
+                            <i class="fas fa-building"></i>
+                            <span class="property-status status-active">Active</span>
+                        </div>
+                        <div class="property-info">
+                            <h3 class="property-title">Girls Hostel with Study Room</h3>
+                            <div class="property-details">
+                                <span><i class="fas fa-map-marker-alt"></i> Vaishali Nagar</span>
+                                <span><i class="fas fa-bed"></i> 8 Rooms</span>
+                                <span><i class="fas fa-users"></i> 6/8 Occupied</span>
+                            </div>
+                            <div class="property-price">₹8,500/month</div>
+                            <div class="property-actions">
+                                <button class="btn btn-small btn-primary" onclick="editProperty(2)">Edit</button>
+                                <button class="btn btn-small btn-outline">View Details</button>
+                                <button class="btn btn-small btn-success">Photos</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="property-card">
+                        <div class="property-image">
+                            <i class="fas fa-city"></i>
+                            <span class="property-status status-pending">Pending Review</span>
+                        </div>
+                        <div class="property-info">
+                            <h3 class="property-title">Luxury Studio Apartment</h3>
+                            <div class="property-details">
+                                <span><i class="fas fa-map-marker-alt"></i> C-Scheme, Jaipur</span>
+                                <span><i class="fas fa-bed"></i> 1 Room</span>
+                                <span><i class="fas fa-users"></i> 0/1 Occupied</span>
+                            </div>
+                            <div class="property-price">₹18,000/month</div>
+                            <div class="property-actions">
+                                <button class="btn btn-small btn-primary" onclick="editProperty(3)">Edit</button>
+                                <button class="btn btn-small btn-outline">View Details</button>
+                                <button class="btn btn-small btn-success">Photos</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Property Section -->
+            <div class="content-section" id="add-property">
+                <div class="form-container">
+                    <h3 style="margin-bottom: 25px; font-size: 24px; color: #1a202c;">Add New Property</h3>
+                    <form id="add-property-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Property Title *</label>
+                                <input type="text" name="title" required placeholder="Enter property title">
+                            </div>
+                            <div class="form-group">
+                                <label>Property Type *</label>
+                                <select name="type" required>
+                                    <option value="">Select Type</option>
+                                    <option value="pg">PG</option>
+                                    <option value="hostel" selected>Hostel</option>
+                                    <option value="apartment">Apartment</option>
+                                    <option value="studio">Studio</option>
+                                    <option value="room">Single Room</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Monthly Rent *</label>
+                                <input type="number" name="rent" required placeholder="Enter monthly rent">
+                            </div>
+                            <div class="form-group">
+                                <label>Security Deposit *</label>
+                                <input type="number" name="deposit" required placeholder="Enter security deposit">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Total Rooms *</label>
+                                <input type="number" name="totalRooms" required placeholder="Number of rooms">
+                            </div>
+                            <div class="form-group">
+                                <label>Available Rooms *</label>
+                                <input type="number" name="availableRooms" required placeholder="Available rooms">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Complete Address *</label>
+                            <textarea name="address" required rows="3" placeholder="Enter complete address with landmarks"></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City *</label>
+                                <input type="text" name="city" required placeholder="City">
+                            </div>
+                            <div class="form-group">
+                                <label>Pincode *</label>
+                                <input type="text" name="pincode" required placeholder="Pincode">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Primary Photo URL *</label>
+                            <input type="url" name="primaryPhoto" placeholder="https://example.com/photo.jpg">
+                            <div style="margin-top:8px;display:flex;gap:10px;align-items:center;">
+                                <input type="file" id="primary-photo-file" accept="image/*">
+                                <small style="color:#64748b;">You can paste a URL or upload a file</small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Property Description *</label>
+                            <textarea name="description" required rows="5" placeholder="Describe your property, amenities, rules, etc."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Amenities (Select all that apply)</label>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px;">
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" value="ac"> AC
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" value="parking"> Parking
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" value="laundry"> Laundry
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" value="meals"> Meals
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" value="security"> 24/7 Security
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" value="gym"> Gym
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" value="study"> Study Room
+                                </label>
+                            </div>
+                        </div>
+
+                        <div style="text-align: center; margin-top: 30px;">
+                            <button type="submit" class="btn btn-primary" style="padding: 15px 40px; font-size: 16px;">
+                                <i class="fas fa-plus"></i>
+                                Add Property
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Students Section -->
+            <div class="content-section" id="students">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Student Tenants</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Property</th>
+                                <th>Room No.</th>
+                                <th>Phone</th>
+                                <th>College/Company</th>
+                                <th>Rent Status</th>
+                                <th>Move-in Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Rahul Kumar</td>
+                                <td>Premium Boys PG</td>
+                                <td>Room 101</td>
+                                <td>+91 9876543210</td>
+                                <td>MNIT Jaipur</td>
+                                <td><span class="property-status status-active">Paid</span></td>
+                                <td>Dec 15, 2024</td>
+                                <td>
+                                    <button class="btn btn-small btn-outline">View Profile</button>
+                                    <button class="btn btn-small btn-success">Message</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Priya Sharma</td>
+                                <td>Girls Hostel</td>
+                                <td>Room 205</td>
+                                <td>+91 9876543211</td>
+                                <td>Infosys Ltd.</td>
+                                <td><span class="property-status status-active">Paid</span></td>
+                                <td>Jan 10, 2025</td>
+                                <td>
+                                    <button class="btn btn-small btn-outline">View Profile</button>
+                                    <button class="btn btn-small btn-success">Message</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Amit Gupta</td>
+                                <td>Premium Boys PG</td>
+                                <td>Room 103</td>
+                                <td>+91 9876543212</td>
+                                <td>TCS Jaipur</td>
+                                <td><span class="property-status status-pending">Due</span></td>
+                                <td>Nov 20, 2024</td>
+                                <td>
+                                    <button class="btn btn-small btn-outline">View Profile</button>
+                                    <button class="btn btn-small btn-success">Message</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Bookings Section -->
+            <div class="content-section" id="bookings">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Booking Requests</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Property</th>
+                                <th>Phone</th>
+                                <th>Preferred Move-in</th>
+                                <th>Duration</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Neha Patel</td>
+                                <td>Girls Hostel</td>
+                                <td>+91 9876543213</td>
+                                <td>Feb 1, 2025</td>
+                                <td>12 months</td>
+                                <td><span class="property-status status-pending">Pending</span></td>
+                                <td>
+                                    <button class="btn btn-small btn-success">Accept</button>
+                                    <button class="btn btn-small" style="background: #ef4444; color: white;">Reject</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Suresh Singh</td>
+                                <td>Studio Apartment</td>
+                                <td>+91 9876543214</td>
+                                <td>Jan 28, 2025</td>
+                                <td>6 months</td>
+                                <td><span class="property-status status-pending">Pending</span></td>
+                                <td>
+                                    <button class="btn btn-small btn-success">Accept</button>
+                                    <button class="btn btn-small" style="background: #ef4444; color: white;">Reject</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Photo Gallery Section -->
+            <div class="content-section" id="photos">
+                <div class="form-container">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                        <h3 style="font-size: 24px; color: #1a202c;">Photo Gallery Management</h3>
+                        <div class="form-group" style="margin: 0; min-width: 200px;">
+                            <select id="property-selector" style="margin: 0;">
+                                <option value="">Select Property</option>
+                                <option value="1">Premium Boys PG</option>
+                                <option value="2">Girls Hostel</option>
+                                <option value="3">Studio Apartment</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="photo-grid">
+                        <div class="photo-item" onclick="uploadPhoto()">
+                            <div style="text-align: center;">
+                                <i class="fas fa-plus" style="font-size: 24px; color: #cbd5e0; margin-bottom: 10px;"></i>
+                                <p style="color: #9ca3af; font-size: 14px;">Add Photo</p>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="file" id="photo-upload" multiple accept="image/*" style="display: none;" onchange="handlePhotoUpload(this)">
+                </div>
+            </div>
+
+            <!-- Earnings Section -->
+            <div class="content-section" id="earnings">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <div class="stat-number">₹1,45,000</div>
+                        <div class="stat-label">This Month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-number">₹12,50,000</div>
+                        <div class="stat-label">Total Earned</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-number">₹25,000</div>
+                        <div class="stat-label">Pending Collection</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Recent Payments</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Property</th>
+                                <th>Amount</th>
+                                <th>Payment Date</th>
+                                <th>Payment Method</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Rahul Kumar</td>
+                                <td>Premium Boys PG</td>
+                                <td>₹12,000</td>
+                                <td>Jan 20, 2025</td>
+                                <td>UPI</td>
+                                <td><span class="property-status status-active">Received</span></td>
+                            </tr>
+                            <tr>
+                                <td>Priya Sharma</td>
+                                <td>Girls Hostel</td>
+                                <td>₹8,500</td>
+                                <td>Jan 18, 2025</td>
+                                <td>Bank Transfer</td>
+                                <td><span class="property-status status-active">Received</span></td>
+                            </tr>
+                            <tr>
+                                <td>Amit Gupta</td>
+                                <td>Premium Boys PG</td>
+                                <td>₹12,000</td>
+                                <td>Due Jan 25</td>
+                                <td>-</td>
+                                <td><span class="property-status status-pending">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Support Section -->
+            <div class="content-section" id="support">
+                <div class="form-container">
+                    <h3 style="margin-bottom: 25px; font-size: 24px; color: #1a202c;">Contact Support</h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;">
+                        <div>
+                            <h4 style="color: #1a202c; margin-bottom: 15px;">Quick Contact</h4>
+                            <div style="background: #f8fafc; padding: 20px; border-radius: 10px; margin-bottom: 15px;">
+                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                    <i class="fas fa-phone" style="color: #f59e0b;"></i>
+                                    <span>+91 98765 43210</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                    <i class="fas fa-envelope" style="color: #f59e0b;"></i>
+                                    <span>support@rentify.com</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <i class="fas fa-clock" style="color: #f59e0b;"></i>
+                                    <span>Mon-Fri: 9 AM - 6 PM</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 style="color: #1a202c; margin-bottom: 15px;">Common Issues</h4>
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="padding: 10px 0; border-bottom: 1px solid #e5e7eb;">
+                                    <a href="#" style="color: #f59e0b; text-decoration: none;">Property not showing online</a>
+                                </li>
+                                <li style="padding: 10px 0; border-bottom: 1px solid #e5e7eb;">
+                                    <a href="#" style="color: #f59e0b; text-decoration: none;">Payment not received</a>
+                                </li>
+                                <li style="padding: 10px 0; border-bottom: 1px solid #e5e7eb;">
+                                    <a href="#" style="color: #f59e0b; text-decoration: none;">Student verification process</a>
+                                </li>
+                                <li style="padding: 10px 0;">
+                                    <a href="#" style="color: #f59e0b; text-decoration: none;">Commission and fees</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h4 style="color: #1a202c; margin-bottom: 15px;">Support</h4>
+                    <div style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:16px;">
+                      <p style="color:#374151;margin-bottom:8px;">For support, please use:</p>
+                      <ul style="color:#374151;margin-left:16px;">
+                        <li>Email: support@rentify.com</li>
+                        <li>Phone: +91 98765 43210</li>
+                      </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Property Modal -->
+    <div class="modal" id="edit-property-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Property</h3>
+                <button class="close" onclick="closeModal('edit-property-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-property-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Property Title</label>
+                            <input type="text" id="edit-title" value="Premium Boys PG near IT Park">
+                        </div>
+                        <div class="form-group">
+                            <label>Property Type</label>
+                            <select id="edit-type">
+                                <option value="pg">PG</option>
+                                <option value="hostel" selected>Hostel</option>
+                                <option value="apartment">Apartment</option>
+                                <option value="studio">Studio</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Monthly Rent</label>
+                            <input type="number" id="edit-rent" value="12000">
+                        </div>
+                        <div class="form-group">
+                            <label>Available Rooms</label>
+                            <input type="number" id="edit-rooms" value="1">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="edit-description" rows="4">Premium boys PG accommodation near IT Park with all modern amenities including WiFi, meals, laundry, and 24/7 security.</textarea>
+                    </div>
+                    <div style="text-align: right; margin-top: 20px;">
+                        <button type="button" class="btn btn-outline" onclick="closeModal('edit-property-modal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary" style="margin-left: 10px;">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Admin Modal -->
+    <div class="modal" id="contact-admin-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Contact Main Admin</h3>
+                <button class="close" onclick="closeModal('contact-admin-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <div style="background: linear-gradient(135deg, #f59e0b, #d97706); width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-user-tie" style="font-size: 36px; color: white;"></i>
+                    </div>
+                    <h4>Admin Support Team</h4>
+                    <p style="color: #64748b;">Available Monday to Friday, 9 AM - 6 PM</p>
+                </div>
+
+                <div style="background: #f8fafc; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                                <i class="fas fa-phone" style="color: #f59e0b;"></i>
+                                <div>
+                                    <strong>Phone</strong><br>
+                                    <span style="color: #64748b;">+91 98765 43210</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                                <i class="fas fa-envelope" style="color: #f59e0b;"></i>
+                                <div>
+                                    <strong>Email</strong><br>
+                                    <span style="color: #64748b;">admin@rentify.com</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <select>
+                            <option>Select Issue Type</option>
+                            <option>Property Approval Delay</option>
+                            <option>Payment Issue</option>
+                            <option>Technical Problem</option>
+                            <option>Account Issue</option>
+                            <option>General Inquiry</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea rows="5" placeholder="Describe your issue or question in detail..."></textarea>
+                    </div>
+                    <div style="text-align: right; margin-top: 20px;">
+                        <button type="button" class="btn btn-outline" onclick="closeModal('contact-admin-modal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary" style="margin-left: 10px;">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all nav links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Hide all content sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show selected section
+                const sectionId = this.dataset.section;
+                document.getElementById(sectionId).classList.add('active');
+                
+                // Update page title
+                const titles = {
+                    'dashboard': 'Dashboard',
+                    'properties': 'My Properties',
+                    'add-property': 'Add New Property',
+                    'students': 'Student Tenants',
+                    'bookings': 'Booking Requests',
+                    'photos': 'Photo Gallery',
+                    'earnings': 'Earnings & Payments',
+                    'support': 'Contact Support'
+                };
+                document.getElementById('page-title').textContent = titles[sectionId] || 'Dashboard';
+            });
+        });
+
+        // Modal functions
+        function openContactModal() {
+            document.getElementById('contact-admin-modal').style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function editProperty(propertyId) {
+            document.getElementById('edit-property-modal').style.display = 'block';
+        }
+
+        // Photo upload functions
+        function uploadPhoto() {
+            document.getElementById('photo-upload').click();
+        }
+
+        function handlePhotoUpload(input) {
+            if (input.files && input.files[0]) {
+                // Create new photo item
+                const photoGrid = document.querySelector('.photo-grid');
+                const addButton = photoGrid.querySelector('.photo-item:not(.has-image)');
+                
+                const newPhotoItem = document.createElement('div');
+                newPhotoItem.className = 'photo-item has-image';
+                newPhotoItem.innerHTML = `
+                    <i class="fas fa-image" style="font-size: 48px;"></i>
+                    <button class="photo-delete" onclick="deletePhoto(this)">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                
+                photoGrid.insertBefore(newPhotoItem, addButton);
+                alert('Photo uploaded successfully!');
+            }
+        }
+
+        function deletePhoto(button) {
+            if (confirm('Are you sure you want to delete this photo?')) {
+                button.parentElement.remove();
+            }
+        }
+
+        // Support chat removed; using static contact info above
+
+        // Load My Properties and Photos
+        (function(){
+            const token = localStorage.getItem('rentify_token');
+            const API = 'http://localhost:4000';
+            let membershipState = { active:false, usage:{ totalProperties:0, limit:0 }, plan:null, membership:null };
+
+            async function loadMembership(){
+                try{
+                    const resp = await fetch(`${API}/api/memberships/me`, { headers:{ Authorization:`Bearer ${token}` } });
+                    if(!resp.ok) throw new Error('Failed');
+                    const data = await resp.json();
+                    membershipState = data || membershipState;
+                    renderMembershipBanner();
+                }catch(e){ /* ignore */ }
+            }
+
+            function renderMembershipBanner(){
+                const bar = document.getElementById('membership-banner');
+                const text = document.getElementById('membership-banner-text');
+                if(!bar || !text) return;
+                const used = membershipState?.usage?.totalProperties || 0;
+                const limit = membershipState?.usage?.limit || 0;
+                if (!membershipState.active){
+                    bar.style.display = 'flex';
+                    bar.style.background = '#fff7ed';
+                    bar.style.borderColor = '#fed7aa';
+                    text.innerHTML = `<strong>No active membership.</strong> Purchase a plan to list properties (including hostel).`;
+                    return;
+                }
+                // Active membership
+                const planName = membershipState?.plan?.name || membershipState?.membership?.planKey || 'Plan';
+                const end = membershipState?.membership?.endAt ? new Date(membershipState.membership.endAt).toLocaleDateString() : '';
+                bar.style.display = 'flex';
+                bar.style.background = '#ecfeff';
+                bar.style.borderColor = '#bae6fd';
+                const limitText = limit ? `${used}/${limit}` : `${used}`;
+                text.innerHTML = `Active: <strong>${planName}</strong> • Usage: ${limitText} properties • Expires: ${end}`;
+            }
+            async function loadMyProperties(){
+                try{
+                    const resp = await fetch(`${API}/api/properties/mine`, { headers: { 'Authorization': `Bearer ${token}` } });
+                    const data = await resp.json();
+                    const items = Array.isArray(data.items) ? data.items : Array.isArray(data.properties) ? data.properties : [];
+
+                    // Update dashboard counts (Total = items.length, Pending Bookings = pending count)
+                    const statNumbers = document.querySelectorAll('#dashboard .stat-number');
+                    if (statNumbers[0]) statNumbers[0].textContent = items.length;
+                    const pendingCount = items.filter(p => p.status === 'pending').length;
+                    if (statNumbers[2]) statNumbers[2].textContent = pendingCount;
+
+                    // Update membership usage against actual count if we have state
+                    if (membershipState && membershipState.usage) {
+                        membershipState.usage.totalProperties = items.length;
+                        renderMembershipBanner();
+                    }
+
+                    // Render My Properties grid
+                    const grid = document.querySelector('#properties .property-grid');
+                    if (grid) {
+                        grid.innerHTML = items.map(p => `
+                            <div class="property-card">
+<div class="property-image">
+                                    ${Array.isArray(p.images) && p.images[0] ? `<img src="${p.images[0]}" alt="img" style="width:100%;height:200px;object-fit:cover;">` : '<i class="fas fa-home"></i>'}
+                                    <span class="property-status ${p.status === 'active' ? 'status-active' : 'status-pending'}">${p.status || 'pending'}</span>
+                                </div>
+                                <div class="property-info">
+                                    <h3 class="property-title">${p.title || 'Property'}</h3>
+                                    <div class="property-details">
+                                        <span><i class="fas fa-map-marker-alt"></i> ${(p.city || '')}</span>
+                                        <span><i class="fas fa-bed"></i> ${(p.bedrooms || '')}</span>
+                                        <span><i class="fas fa-rupee-sign"></i> ₹${(p.rent||0).toLocaleString()}</span>
+                                    </div>
+                                    <div class="property-price">₹${(p.rent||0).toLocaleString()}/month</div>
+                                    <div class="property-actions">
+                                        <button class="btn btn-small btn-primary" data-edit-id="${p._id}">Edit</button>
+                                        <button class="btn btn-small btn-outline" data-details-id="${p._id}">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+
+                    // Populate photos property selector
+                    const sel = document.getElementById('property-selector');
+                    if (sel) {
+                        sel.innerHTML = '<option value="">Select Property</option>' + items.map(p => `<option value="${p._id}">${p.title || 'Untitled'} (${p.status||'pending'})</option>`).join('');
+                    }
+
+                    // Attach edit/details handlers
+                    document.querySelectorAll('[data-edit-id]').forEach(btn => {
+                        btn.addEventListener('click', async function(){
+                            const id = this.getAttribute('data-edit-id');
+                            const p = items.find(x => x._id === id);
+                            if (!p) return;
+                            // Fill edit modal fields (basic)
+                            document.getElementById('edit-title').value = p.title || '';
+                            document.getElementById('edit-type').value = p.type || 'pg';
+                            document.getElementById('edit-rent').value = p.rent || '';
+                            document.getElementById('edit-rooms').value = p.bedrooms || '';
+                            document.getElementById('edit-description').value = p.description || '';
+                            const modal = document.getElementById('edit-property-modal');
+                            modal.dataset.editingId = id;
+                            modal.style.display = 'block';
+                        });
+                    });
+
+                    document.querySelectorAll('[data-details-id]').forEach(btn => {
+                        btn.addEventListener('click', function(){
+                            const id = this.getAttribute('data-details-id');
+                            alert('Details will open in a modal on public site. Property ID: ' + id);
+                        });
+                    });
+                } catch (e){ console.warn('Failed to load my properties', e); }
+            }
+
+            // listen for admin status updates via localStorage broadcast
+            window.addEventListener('storage', (e)=>{
+                if (e.key !== 'rentify_last_property_update' || !e.newValue) return;
+                try{
+                    const info = JSON.parse(e.newValue);
+                    if (window.showToast) window.showToast(`Property status updated to ${info.status}`, 'info');
+                    loadMyProperties();
+                }catch(err){}
+            });
+
+// Header Profile button opens profile modal
+            const profileBtn = document.querySelector('.header .btn.btn-primary');
+            if (profileBtn) {
+                profileBtn.addEventListener('click', function(){
+                    const existing = document.getElementById('user-profile-btn');
+                    if (existing) { existing.click(); return; }
+                    const ustr = localStorage.getItem('rentify_user');
+                    if (!ustr) { window.location.href = 'login.html'; return; }
+                    const u = JSON.parse(ustr);
+                    const full = `${u.firstName||''} ${u.lastName||''}`.trim() || u.email || 'User';
+                    const modal = document.createElement('div');
+                    modal.id = 'owner-profile-modal';
+                    modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:3000;display:flex;align-items:center;justify-content:center;';
+                    modal.innerHTML = `
+                      <div style="background:white;border-radius:16px;max-width:420px;width:90%;overflow:hidden;">
+                        <div style="padding:16px 20px;border-bottom:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;">
+                          <h3 style="font-size:18px;font-weight:700;">My Profile</h3>
+                          <button style="background:none;border:none;font-size:24px;color:#9ca3af;cursor:pointer;" onclick="this.closest('#owner-profile-modal').remove()">&times;</button>
+                        </div>
+                        <div style="padding:20px;">
+                          <div style="margin-bottom:10px;"><strong>Name:</strong> <span id="owner-name">${full}</span></div>
+                          <div style="margin-bottom:10px;"><strong>Email:</strong> ${u.email||'—'}</div>
+                          <div style="display:flex;gap:10px;margin-top:10px;">
+                            <button id="owner-change-name" class="btn btn-outline">Change Name</button>
+                            <button id="owner-logout" class="btn btn-primary">Logout</button>
+                          </div>
+                        </div>
+                      </div>`;
+                    document.body.appendChild(modal);
+                    document.getElementById('owner-logout').addEventListener('click', function(){
+                        localStorage.removeItem('rentify_token'); localStorage.removeItem('rentify_user');
+                        alert('Logged out.'); window.location.href = 'index.html';
+                    });
+                    document.getElementById('owner-change-name').addEventListener('click', function(){
+                        const first = prompt('Enter first name', u.firstName||'')||'';
+                        const last = prompt('Enter last name', u.lastName||'')||'';
+                        const updated = { ...u, firstName:first, lastName:last };
+                        localStorage.setItem('rentify_user', JSON.stringify(updated));
+                        document.getElementById('owner-name').textContent = `${first} ${last}`.trim();
+                        if (typeof window.reinitializeProfile === 'function') window.reinitializeProfile();
+                    });
+                });
+            }
+
+            // Update on nav switch to sections
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(){
+                    const sectionId = this.dataset.section;
+                    if (sectionId === 'properties' || sectionId === 'dashboard' || sectionId === 'photos') {
+                        loadMyProperties();
+                    }
+                });
+            });
+
+            // Save edits
+            document.getElementById('edit-property-form').addEventListener('submit', async function(e){
+                e.preventDefault();
+                const modal = document.getElementById('edit-property-modal');
+                const id = modal.dataset.editingId;
+                if (!id) { closeModal('edit-property-modal'); return; }
+                try {
+                    const payload = {
+                        title: document.getElementById('edit-title').value,
+                        type: document.getElementById('edit-type').value,
+                        rent: Number(document.getElementById('edit-rent').value) || 0,
+                        bedrooms: document.getElementById('edit-rooms').value,
+                        description: document.getElementById('edit-description').value
+                    };
+                    const resp = await fetch(`http://localhost:4000/api/properties/${id}`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!resp.ok) throw new Error('Failed to update');
+                    alert('Property updated successfully!');
+                    closeModal('edit-property-modal');
+                    loadMyProperties();
+                } catch (err) {
+                    alert('Failed to update: ' + err.message);
+                }
+            });
+
+            // Photos section behaviours
+            const photoInput = document.getElementById('photo-upload');
+            window.uploadPhoto = function(){ photoInput.click(); }
+            window.handlePhotoUpload = async function(input){
+                const sel = document.getElementById('property-selector');
+                const propId = sel && sel.value;
+                if (!propId) { alert('Select a property first'); return; }
+                const file = input.files && input.files[0];
+                if (!file) return;
+                try {
+                    const fd = new FormData(); fd.append('image', file);
+                    const upResp = await fetch('http://localhost:4000/api/uploads/image', { method:'POST', headers:{ 'Authorization': `Bearer ${token}` }, body: fd });
+                    const up = await upResp.json();
+                    if(!upResp.ok) throw new Error(up.error || 'Upload failed');
+                    // Fetch property, append image, save
+                    const pResp = await fetch(`http://localhost:4000/api/properties/${propId}`);
+                    const pData = await pResp.json();
+                    const images = Array.isArray(pData.item?.images) ? pData.item.images : [];
+                    images.push(up.url);
+                    const save = await fetch(`http://localhost:4000/api/properties/${propId}`, {
+                        method: 'PATCH', headers: { 'Content-Type':'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ images })
+                    });
+                    if(!save.ok) throw new Error('Failed to attach image');
+                    alert('Photo uploaded and attached!');
+                    renderPhotoGrid(propId);
+                } catch (e) {
+                    alert('Upload failed: ' + e.message);
+                } finally {
+                    input.value = '';
+                }
+            }
+            window.deletePhoto = async function(btn){
+                const sel = document.getElementById('property-selector');
+                const propId = sel && sel.value; if(!propId) return;
+                const card = btn.closest('.photo-item');
+                const imgUrl = card && card.getAttribute('data-url');
+                if(!imgUrl) { card.remove(); return; }
+                if (!confirm('Delete this photo from property?')) return;
+                try {
+                    const pResp = await fetch(`http://localhost:4000/api/properties/${propId}`);
+                    const pData = await pResp.json();
+                    const images = (Array.isArray(pData.item?.images) ? pData.item.images : []).filter(u => u !== imgUrl);
+                    const save = await fetch(`http://localhost:4000/api/properties/${propId}`, {
+                        method:'PATCH', headers:{ 'Content-Type':'application/json','Authorization':`Bearer ${token}` }, body: JSON.stringify({ images })
+                    });
+                    if(!save.ok) throw new Error('Failed to remove image');
+                    card.remove();
+                } catch (e) { alert('Failed: ' + e.message); }
+            }
+
+            async function renderPhotoGrid(propId){
+                const grid = document.querySelector('#photos .photo-grid');
+                if (!grid) return;
+                grid.innerHTML = '';
+                try{
+                    const pResp = await fetch(`http://localhost:4000/api/properties/${propId}`);
+                    const pData = await pResp.json();
+                    const images = Array.isArray(pData.item?.images) ? pData.item.images : [];
+                    // Add upload tile
+                    const uploadTile = document.createElement('div');
+                    uploadTile.className = 'photo-item';
+                    uploadTile.innerHTML = `<div style="text-align: center;"><i class="fas fa-plus" style="font-size: 24px; color: #cbd5e0; margin-bottom: 10px;"></i><p style="color: #9ca3af; font-size: 14px;">Add Photo</p></div>`;
+                    uploadTile.onclick = window.uploadPhoto;
+                    grid.appendChild(uploadTile);
+                    // Render existing images
+                    images.forEach(u => {
+                        const item = document.createElement('div');
+                        item.className = 'photo-item has-image';
+                        item.setAttribute('data-url', u);
+                        item.innerHTML = `
+                          <img src="${u}" alt="property photo" style="width:100%;height:100%;object-fit:cover;">
+                          <button class="photo-delete" onclick="deletePhoto(this)"><i class="fas fa-times"></i></button>
+                        `;
+                        grid.appendChild(item);
+                    });
+                } catch(e){ grid.innerHTML = '<p style="grid-column:1/-1;">Failed to load photos</p>'; }
+            }
+
+            const selector = document.getElementById('property-selector');
+            if (selector){
+                selector.addEventListener('change', function(){ if(this.value) renderPhotoGrid(this.value); });
+            }
+
+            // Initial load
+            loadMembership().then(loadMyProperties);
+        })();
+
+        // Support message input removed
+
+        // Form submissions
+        document.getElementById('add-property-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const token = localStorage.getItem('rentify_token');
+            if (!token) {
+                alert('Please login first.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Guard by membership before attempting create
+            try{
+                const resp = await fetch('http://localhost:4000/api/memberships/me', { headers: { Authorization: `Bearer ${token}` } });
+                const me = await resp.json();
+                if (!resp.ok || !me.active){
+                    if (confirm('Active membership required to add properties. Go to Membership plans now?')) {
+                        window.location.href = 'membership.html';
+                    }
+                    return;
+                }
+                const used = me?.usage?.totalProperties || 0; const limit = me?.usage?.limit || 0;
+                if (limit && used >= limit){
+                    if (confirm(`You have reached your plan limit (${used}/${limit}). Upgrade plan?`)){
+                        window.location.href = 'membership.html';
+                    }
+                    return;
+                }
+            }catch(_){}
+            
+            const form = e.target;
+            const formData = new FormData(form);
+            
+            // Get form data
+            const title = form.querySelector('input[placeholder="Enter property title"]').value;
+            const type = form.querySelector('select').value;
+            const rent = form.querySelector('input[placeholder="Enter monthly rent"]').value;
+            const deposit = form.querySelector('input[placeholder="Enter security deposit"]').value;
+            const totalRooms = form.querySelector('input[placeholder="Number of rooms"]').value;
+            const availableRooms = form.querySelector('input[placeholder="Available rooms"]').value;
+            const address = form.querySelector('textarea[placeholder="Enter complete address with landmarks"]').value;
+            const city = form.querySelector('input[placeholder="City"]').value;
+            const pincode = form.querySelector('input[placeholder="Pincode"]').value;
+            const description = form.querySelector('textarea[placeholder="Describe your property, amenities, rules, etc."]').value;
+            let primaryPhoto = form.querySelector('input[name="primaryPhoto"]').value.trim();
+            const primaryFile = document.getElementById('primary-photo-file')?.files?.[0] || null;
+
+            // Upload file if provided
+            if (primaryFile) {
+                try {
+                    const fd = new FormData();
+                    fd.append('image', primaryFile);
+                    const upResp = await fetch('http://localhost:4000/api/uploads/image', {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${token}` },
+                        body: fd
+                    });
+                    const up = await upResp.json();
+                    if (!upResp.ok) throw new Error(up.error || 'Upload failed');
+                    primaryPhoto = up.url; // server returns path like /assets/uploads/...
+                } catch (err) {
+                    alert('Image upload failed: ' + err.message);
+                    return;
+                }
+            }
+
+            if(!primaryPhoto){
+                alert('Please provide at least one photo (URL or file).');
+                return;
+            }
+            
+            // Get selected amenities
+            const amenities = Array.from(form.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+            
+            // Create property object
+            const propertyData = {
+                title,
+                type,
+                rent: parseInt(rent),
+                bedrooms: totalRooms,
+                address,
+                city,
+                pincode,
+                description,
+                amenities,
+                contactName: `${JSON.parse(localStorage.getItem('rentify_user')).firstName} ${JSON.parse(localStorage.getItem('rentify_user')).lastName}`,
+                contactPhone: JSON.parse(localStorage.getItem('rentify_user')).phone || '+91 98765 43210',
+                images: [primaryPhoto]
+            };
+            
+            try {
+                const response = await fetch('http://localhost:4000/api/properties', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(propertyData)
+                });
+                
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.error || 'Failed to add property');
+                }
+                
+                alert('Property added successfully! It will be reviewed by admin within 24 hours.');
+                this.reset();
+                
+                // Refresh properties if on properties section
+                if (document.getElementById('properties').classList.contains('active')) {
+                    location.reload();
+                }
+                
+            } catch (error) {
+                console.error('Error adding property:', error);
+                
+                // If backend is not available, use demo behavior
+                if (error.message.includes('fetch') || error.name === 'TypeError') {
+                    alert('Backend not available. Using demo mode: Property added successfully! It will be reviewed by admin within 24 hours.');
+                    this.reset();
+                } else {
+                    alert('Error adding property: ' + error.message);
+                }
+            }
+        });
+
+        document.getElementById('edit-property-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Property updated successfully!');
+            closeModal('edit-property-modal');
+        });
+
+        // Booking actions
+        document.addEventListener('click', function(e) {
+            if (e.target.textContent === 'Accept') {
+                if (confirm('Accept this booking request?')) {
+                    e.target.closest('tr').remove();
+                    alert('Booking request accepted! Student will be notified.');
+                }
+            }
+            if (e.target.textContent === 'Reject') {
+                if (confirm('Reject this booking request?')) {
+                    e.target.closest('tr').remove();
+                    alert('Booking request rejected.');
+                }
+            }
+        });
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // Mobile sidebar toggle
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('active');
+        }
+
+        // Add mobile menu button for responsive design
+        if (window.innerWidth <= 768) {
+            const header = document.querySelector('.header');
+            const menuBtn = document.createElement('button');
+            menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            menuBtn.className = 'btn btn-outline';
+            menuBtn.onclick = toggleSidebar;
+            header.insertBefore(menuBtn, header.firstChild);
+        }
+    </script>
+</body>
+</html>

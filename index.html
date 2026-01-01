@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rentify — Find Your Perfect PG, Hostel & Flat</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314b8a6'/%3E%3Cpath d='M12 34 L32 18 L52 34 V52 H38 V38 H26 V52 H12 Z' fill='white'/%3E%3C/svg%3E">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .spinner {
+      width: 30px;
+      height: 30px;
+      border: 3px solid #e5e7eb;
+      border-top: 3px solid #14b8a6;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#14b8a6',
+              secondary: '#06b6d4',
+              accent: '#3b82f6'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body
+  class="bg-gradient-to-br from-slate-50 via-blue-50 to-teal-50 text-gray-800 transition-all duration-500 min-h-screen">
+  <!-- HEADER -->
+  <header
+    class="fixed top-0 left-0 right-0 z-[1000] bg-white/95 backdrop-blur-xl border-b border-white/20 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 flex justify-between items-center h-[70px]">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-3 flex-shrink-0 no-underline">
+        <div
+          class="w-11 h-11 bg-gradient-to-br from-teal-500 to-blue-500 rounded-xl flex items-center justify-center text-white text-xl shadow-lg shadow-teal-500/30">
+          <i class="fas fa-home"></i>
+        </div>
+        <div>
+          <div class="text-3xl font-extrabold bg-gradient-to-r from-teal-500 to-blue-500 bg-clip-text text-transparent">
+            Rentify</div>
+          <div class="text-xs text-slate-500 -mt-1">PG • Hostel • Flat</div>
+        </div>
+      </a>
+
+      <!-- Nav Menu -->
+      <nav class="flex md:flex items-center gap-8 flex-grow justify-center">
+        <a href="index.html"
+          class="text-slate-600 font-medium text-[15px] hover:text-teal-500 transition-all duration-300 hover:-translate-y-0.5">Home</a>
+        <a href="about.html"
+          class="text-slate-600 font-medium text-[15px] hover:text-teal-500 transition-all duration-300 hover:-translate-y-0.5">About</a>
+        <a href="contact.html"
+          class="text-slate-600 font-medium text-[15px] hover:text-teal-500 transition-all duration-300 hover:-translate-y-0.5">Contact</a>
+        <a href="list-property.html"
+          class="text-slate-600 font-medium text-[15px] hover:text-teal-500 transition-all duration-300 hover:-translate-y-0.5">List
+          Property</a>
+        <a href="wishlist.html"
+          class="text-slate-600 font-medium text-[15px] hover:text-teal-500 transition-all duration-300 hover:-translate-y-0.5">
+          <i class="fas fa-heart"></i>
+        </a>
+      </nav>
+
+      <!-- Actions (Login/Signup OR Profile) -->
+      <div class="flex items-center gap-4 flex-shrink-0">
+        <!-- Login/Signup Buttons (shown when NOT logged in) -->
+        <div id="auth-buttons" class="flex items-center gap-4">
+          <a href="login.html"
+            class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-white/20 text-slate-600 border border-white/30 hover:bg-white/30 transition-all duration-300 hover:-translate-y-0.5">Login</a>
+          <a href="signup.html"
+            class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-teal-500 to-cyan-500 text-white shadow-lg shadow-teal-500/30 hover:-translate-y-0.5 transition-all duration-300">Sign
+            Up</a>
+        </div>
+
+        <!-- Profile Section (shown when logged in) -->
+        <div id="profile-section" class="hidden relative">
+          <button id="profile-button"
+            class="flex items-center gap-3 px-4 py-2 rounded-xl bg-white/20 border border-white/30 hover:bg-white/30 transition-all duration-300">
+            <div id="user-avatar"
+              class="w-8 h-8 rounded-full bg-gradient-to-br from-teal-500 to-blue-500 flex items-center justify-center text-white text-sm font-semibold">
+              U
+            </div>
+            <span id="user-name" class="text-slate-700 font-medium text-sm hidden sm:block">
+              User
+            </span>
+            <i class="fas fa-chevron-down text-slate-500 text-xs"></i>
+          </button>
+
+          <!-- Profile Dropdown Menu -->
+          <div id="profile-menu"
+            class="hidden absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-2xl border border-gray-100 py-2 z-50">
+            <div class="px-4 py-3 border-b border-gray-100">
+              <p id="menu-user-name" class="text-sm font-semibold text-gray-900">User Name</p>
+              <p id="menu-user-email" class="text-xs text-gray-500">user@email.com</p>
+            </div>
+            <a href="profile.html"
+              class="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors text-gray-700 text-sm no-underline">
+              <i class="fas fa-user w-4"></i>
+              <span>My Profile</span>
+            </a>
+            <a href="wishlist.html"
+              class="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors text-gray-700 text-sm no-underline">
+              <i class="fas fa-heart w-4"></i>
+              <span>Wishlist</span>
+            </a>
+            <a href="my-listings.html"
+              class="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors text-gray-700 text-sm no-underline">
+              <i class="fas fa-building w-4"></i>
+              <span>My Listings</span>
+            </a>
+            <div class="border-t border-gray-100 mt-2 pt-2">
+              <button id="logout-button"
+                class="flex items-center gap-3 px-4 py-2.5 hover:bg-red-50 transition-colors text-red-600 text-sm w-full text-left">
+                <i class="fas fa-sign-out-alt w-4"></i>
+                <span>Logout</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section
+    class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20 bg-gradient-to-br from-teal-500/10 to-blue-500/10">
+    <div
+      class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2070')] bg-cover bg-center">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-5 text-center relative z-10">
+      <!-- Badge -->
+      <div
+        class="inline-flex items-center gap-2.5 px-6 py-3 bg-white/90 backdrop-blur-sm rounded-full text-sm font-medium mb-8 shadow-lg animate-fade-up">
+        <i class="fas fa-graduation-cap text-teal-500"></i>
+        <span>Perfect for Students & Working Professionals</span>
+      </div>
+
+      <!-- Title -->
+      <h1
+        class="mx-auto max-w-4xl text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-[#0f172a] animate-fade-up">
+        Find Your Perfect
+        <span class="block mb-4 bg-gradient-to-r from-teal-500 via-cyan-500 to-blue-500 
+         bg-clip-text text-transparent tracking-wide">
+          PG, Hostel & Flat Near You
+        </span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-xl md:text-2xl text-[#1e40af] mb-12 max-w-2xl mx-auto animate-fade-up">
+        Discover verified accommodations with transparent pricing, genuine reviews, and hassle-free booking across
+        India.
+      </p>
+
+      <!-- Search Form -->
+      <div class="bg-gray-900/5 backdrop-blur-xl p-10 rounded-3xl shadow-2xl mb-10 max-w-4xl mx-auto animate-fade-up">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+          <div>
+            <label class="block text-sm font-semibold text-gray-900 mb-2 text-left">
+              <i class="fas fa-map-marker-alt text-teal-500 mr-2"></i>Location
+            </label>
+            <input type="text" id="search-location" placeholder="Enter city, area or landmark"
+              class="w-full px-5 py-4 border-2 border-gray-200 rounded-xl text-base bg-white focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all">
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-900 mb-2 text-left">
+              <i class="fas fa-home text-teal-500 mr-2"></i>Property Type
+            </label>
+            <select id="quick-type"
+              class="w-full px-5 py-4 border-2 border-gray-200 rounded-xl text-base bg-white focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all">
+              <option value="">All Types</option>
+              <option value="pg">PG</option>
+              <option value="hostel">Hostel</option>
+              <option value="apartment">Apartment</option>
+              <option value="studio">Studio</option>
+              <option value="room">Room</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-900 mb-2 text-left">
+              <i class="fas fa-rupee-sign text-teal-500 mr-2"></i>Budget
+            </label>
+            <select id="quick-budget"
+              class="w-full px-5 py-4 border-2 border-gray-200 rounded-xl text-base bg-white focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all">
+              <option value="">Any Budget</option>
+              <option value="0-5000">Under ₹5,000</option>
+              <option value="5000-10000">₹5,000 - ₹10,000</option>
+              <option value="10000-20000">₹10,000 - ₹20,000</option>
+              <option value="20000-50000">Above ₹20,000</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="search-btn"
+          class="w-full bg-gradient-to-r from-teal-500 to-cyan-500 text-white py-5 rounded-xl text-lg font-semibold flex items-center justify-center gap-3 hover:-translate-y-1 hover:shadow-2xl hover:shadow-teal-500/40 transition-all duration-300">
+          <i class="fas fa-search"></i>
+          Search Properties
+        </button>
+      </div>
+
+      <!-- Popular Tags -->
+      <div class="flex flex-wrap justify-center gap-3 items-center animate-fade-up">
+        <span class="text-slate-500 text-sm font-medium">Popular in Bhavnagar:</span>
+        <span
+          class="tag px-4 py-2 bg-white/30 backdrop-blur-sm border border-white/50 rounded-full text-sm font-medium text-gray-700 cursor-pointer hover:bg-white/50 hover:-translate-y-1 transition-all"
+          data-location="Ghogha">Ghogha Road</span>
+        <span
+          class="tag px-4 py-2 bg-white/30 backdrop-blur-sm border border-white/50 rounded-full text-sm font-medium text-gray-700 cursor-pointer hover:bg-white/50 hover:-translate-y-1 transition-all"
+          data-location="Takhteshwar">Takhteshwar</span>
+        <span
+          class="tag px-4 py-2 bg-white/30 backdrop-blur-sm border border-white/50 rounded-full text-sm font-medium text-gray-700 cursor-pointer hover:bg-white/50 hover:-translate-y-1 transition-all"
+          data-location="kaliyabid">Kaliyabid</span>
+        <span
+          class="tag px-4 py-2 bg-white/30 backdrop-blur-sm border border-white/50 rounded-full text-sm font-medium text-gray-700 cursor-pointer hover:bg-white/50 hover:-translate-y-1 transition-all"
+          data-location="sidsar">Sidsar</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-5 py-16" id="properties">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-10">
+      <!-- SIDEBAR FILTERS -->
+      <aside class="lg:sticky lg:top-24 h-fit">
+        <div class="bg-white/90 backdrop-blur-xl p-8 rounded-2xl shadow-xl">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-bold bg-gradient-to-r from-teal-500 to-blue-500 bg-clip-text text-transparent">
+              <i class="fas fa-filter"></i> Filters
+            </h3>
+            <button id="reset-filters" class="text-teal-500 font-medium text-sm hover:text-teal-600">Reset</button>
+          </div>
+
+          <!-- Price Range -->
+          <div class="mb-6 pb-6 border-b border-gray-200">
+            <div class="text-base font-semibold text-gray-700 mb-4 flex items-center gap-2">
+              <i class="fas fa-rupee-sign"></i>Price Range (₹/month)
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <input type="number" id="price-min" placeholder="Min" min="0"
+                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm bg-white focus:outline-none focus:border-teal-500 transition-all">
+              <input type="number" id="price-max" placeholder="Max" max="50000"
+                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm bg-white focus:outline-none focus:border-teal-500 transition-all">
+            </div>
+          </div>
+
+          <!-- Property Type -->
+          <div class="mb-6 pb-6 border-b border-gray-200">
+            <div class="text-base font-semibold text-gray-700 mb-4 flex items-center gap-2">
+              <i class="fas fa-building"></i>Property Type
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="flex items-center gap-2">
+                <input type="checkbox" value="pg" class="type-checkbox w-5 h-5 accent-teal-500" id="type-pg">
+                <label for="type-pg" class="text-sm text-gray-600 cursor-pointer">PG</label>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="checkbox" value="hostel" class="type-checkbox w-5 h-5 accent-teal-500" id="type-hostel">
+                <label for="type-hostel" class="text-sm text-gray-600 cursor-pointer">Hostel</label>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="checkbox" value="apartment" class="type-checkbox w-5 h-5 accent-teal-500"
+                  id="type-apartment">
+                <label for="type-apartment" class="text-sm text-gray-600 cursor-pointer">Apartment</label>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="checkbox" value="studio" class="type-checkbox w-5 h-5 accent-teal-500" id="type-studio">
+                <label for="type-studio" class="text-sm text-gray-600 cursor-pointer">Studio</label>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="checkbox" value="room" class="type-checkbox w-5 h-5 accent-teal-500" id="type-room">
+                <label for="type-room" class="text-sm text-gray-600 cursor-pointer">Room</label>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="checkbox" value="house" class="type-checkbox w-5 h-5 accent-teal-500" id="type-house">
+                <label for="type-house" class="text-sm text-gray-600 cursor-pointer">House</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Minimum Rating -->
+          <div class="mb-6">
+            <div class="text-base font-semibold text-gray-700 mb-4 flex items-center gap-2">
+              <i class="fas fa-star text-yellow-400"></i>Minimum Rating
+            </div>
+            <div class="flex items-center gap-2 mb-3">
+              <input type="checkbox" value="4" class="rating-checkbox w-5 h-5 accent-teal-500" id="rating-4">
+              <label for="rating-4" class="text-sm text-gray-600 cursor-pointer">4★ & up</label>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="checkbox" value="3" class="rating-checkbox w-5 h-5 accent-teal-500" id="rating-3">
+              <label for="rating-3" class="text-sm text-gray-600 cursor-pointer">3★ & up</label>
+            </div>
+          </div>
+
+          <button id="apply-btn"
+            class="w-full bg-gradient-to-r from-teal-500 to-cyan-500 text-white py-4 rounded-xl font-semibold hover:-translate-y-1 hover:shadow-lg hover:shadow-teal-500/30 transition-all duration-300">
+            <i class="fas fa-check mr-2"></i>Apply Filters
+          </button>
+        </div>
+      </aside>
+
+      <!-- RESULTS SECTION -->
+      <section class="lg:col-span-3">
+        <div class="flex justify-between items-center mb-8 flex-wrap gap-5">
+          <div>
+            <h2 id="results-count" class="text-2xl font-bold text-gray-900 mb-1">Showing Properties</h2>
+            <div class="text-sm text-slate-500">Updated just now</div>
+          </div>
+          <button id="view-toggle"
+            class="flex items-center gap-2 px-4 py-2.5 bg-white border-2 border-gray-200 rounded-xl text-sm font-medium hover:border-teal-500 hover:text-teal-500 transition-all">
+            <i class="fas fa-th-large"></i>
+            <span>Grid View</span>
+          </button>
+        </div>
+
+        <div id="listings-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8"></div>
+        <div id="pagination" class="mt-8 text-center"></div>
+
+        <!-- Loader -->
+        <div id="loader" class="hidden text-center my-16">
+          <div class="inline-flex items-center gap-4 bg-white/90 px-8 py-5 rounded-full shadow-lg">
+            <div class="spinner"></div>
+            <span class="font-medium text-gray-700">Loading amazing properties...</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <section class="bg-white/80 backdrop-blur-xl p-16 rounded-3xl my-20 shadow-xl">
+      <div class="text-center mb-16">
+        <h2
+          class="text-5xl font-extrabold bg-gradient-to-r from-teal-500 via-cyan-500 to-blue-500 bg-clip-text text-transparent mb-5">
+          How Rentify Works</h2>
+        <p class="text-xl text-slate-500 max-w-lg mx-auto">Simple, transparent, and designed for students & working
+          professionals</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div class="text-center p-8 hover:-translate-y-3 transition-all duration-300">
+          <div
+            class="w-20 h-20 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-2xl flex items-center justify-center mx-auto mb-6 text-4xl text-white shadow-lg shadow-teal-500/30">
+            <i class="fas fa-search"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-4">1. Search & Filter</h3>
+          <p class="text-slate-600 leading-relaxed">Use our advanced filters to find properties that match your exact
+            needs, budget, and location preferences.</p>
+        </div>
+
+        <div class="text-center p-8 hover:-translate-y-3 transition-all duration-300">
+          <div
+            class="w-20 h-20 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-6 text-4xl text-white shadow-lg shadow-cyan-500/30">
+            <i class="fas fa-eye"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-4">2. View & Verify</h3>
+          <p class="text-slate-600 leading-relaxed">Browse verified listings with real photos, honest reviews, and
+            transparent pricing. No hidden costs.</p>
+        </div>
+
+        <div class="text-center p-8 hover:-translate-y-3 transition-all duration-300">
+          <div
+            class="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-6 text-4xl text-white shadow-lg shadow-blue-500/30">
+            <i class="fas fa-handshake"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-4">3. Connect & Move</h3>
+          <p class="text-slate-600 leading-relaxed">Contact property owners directly, schedule visits, and finalize your
+            perfect accommodation hassle-free.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP SECTION -->
+    <section class="my-20">
+      <div class="text-center mb-12">
+        <h2
+          class="text-5xl font-extrabold bg-gradient-to-r from-teal-500 via-cyan-500 to-blue-500 bg-clip-text text-transparent mb-5">
+          Explore Properties on Map</h2>
+        <p class="text-xl text-slate-500">Find your next home in your favorite neighborhood</p>
+      </div>
+      <div class="h-[500px] rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+        <div id="map" class="w-full h-full"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT PREVIEW -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center my-20">
+      <div>
+        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">
+          Why Choose <span
+            class="bg-gradient-to-r from-teal-500 to-blue-500 bg-clip-text text-transparent">Rentify?</span>
+        </h2>
+        <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+          Built specifically for students and working professionals, Rentify makes finding your perfect accommodation
+          simple, safe, and stress-free. We verify every property, provide transparent pricing, and ensure genuine
+          reviews from real tenants.
+        </p>
+        <a href="about.html"
+          class="inline-block px-8 py-4 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-xl font-semibold shadow-lg shadow-teal-500/30 hover:-translate-y-1 transition-all duration-300 no-underline">Learn
+          More About Us</a>
+      </div>
+      <div class="relative">
+        <img
+          src="https://st2.depositphotos.com/3837271/6490/i/450/depositphotos_64906397-stock-photo-textaccommodation-on-sign.jpg"
+          alt="Modern accommodation"
+          class="w-full rounded-2xl shadow-2xl hover:scale-105 transition-transform duration-300">
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gradient-to-br from-gray-800 to-gray-900 text-white pt-20 pb-8 mt-24">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <!-- Brand -->
+        <div class="max-w-md">
+          <div class="flex items-center gap-3 mb-6">
+            <div
+              class="w-12 h-12 bg-gradient-to-br from-teal-500 to-blue-500 rounded-2xl flex items-center justify-center text-2xl">
+              <i class="fas fa-home"></i>
+            </div>
+            <div>
+              <div
+                class="text-3xl font-extrabold bg-gradient-to-r from-teal-500 to-cyan-500 bg-clip-text text-transparent">
+                Rentify</div>
+              <div class="text-xs text-gray-400 -mt-1">Your trusted accommodation partner</div>
+            </div>
+          </div>
+          <p class="text-gray-400 mb-6 leading-relaxed">
+            Making accommodation search simple and reliable for students and working professionals across India. Find
+            your perfect home away from home.
+          </p>
+          <div class="flex gap-4">
+            <a href="#"
+              class="w-11 h-11 bg-white/10 rounded-xl flex items-center justify-center hover:bg-teal-500 hover:-translate-y-1 transition-all duration-300">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#"
+              class="w-11 h-11 bg-white/10 rounded-xl flex items-center justify-center hover:bg-teal-500 hover:-translate-y-1 transition-all duration-300">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#"
+              class="w-11 h-11 bg-white/10 rounded-xl flex items-center justify-center hover:bg-teal-500 hover:-translate-y-1 transition-all duration-300">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#"
+              class="w-11 h-11 bg-white/10 rounded-xl flex items-center justify-center hover:bg-teal-500 hover:-translate-y-1 transition-all duration-300">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-lg font-bold mb-5">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="about.html" class="text-gray-400 hover:text-teal-500 transition-colors no-underline">About
+                Us</a></li>
+            <li><a href="contact.html"
+                class="text-gray-400 hover:text-teal-500 transition-colors no-underline">Contact</a></li>
+            <li><a href="list-property.html"
+                class="text-gray-400 hover:text-teal-500 transition-colors no-underline">List Property</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-500 transition-colors no-underline">Blog</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-500 transition-colors no-underline">Support</a></li>
+          </ul>
+        </div>
+
+        <!-- Property Types -->
+        <div>
+          <h4 class="text-lg font-bold mb-5">Property Types</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-teal-500 transition-colors no-underline">PG
+                Accommodations</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-500 transition-colors no-underline">Student Hostels</a>
+            </li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-500 transition-colors no-underline">Shared
+                Apartments</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-500 transition-colors no-underline">Studio
+                Apartments</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-500 transition-colors no-underline">Individual
+                Rooms</a></li>
+          </ul>
+        </div>
+
+        <!-- Popular Cities -->
+        <div>
+          <h4 class="text-lg font-bold mb-5">Popular Cities</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-teal-500 transition-colors no-underline">Bhavnagar</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-500 transition-colors no-underline">Ahmedabad</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-500 transition-colors no-underline">Surat</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-500 transition-colors no-underline">Rajkot</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-500 transition-colors no-underline">Vadodara</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-700 pt-8 flex flex-wrap justify-between items-center gap-5">
+        <div class="text-sm text-gray-400">
+          © 2025 Rentify. All rights reserved. Made with ❤️ for students & professionals.
+        </div>
+        <div class="flex gap-8">
+          <a href="#" class="text-sm text-gray-400 hover:text-teal-500 transition-colors no-underline">Privacy
+            Policy</a>
+          <a href="#" class="text-sm text-gray-400 hover:text-teal-500 transition-colors no-underline">Terms of
+            Service</a>
+          <a href="#" class="text-sm text-gray-400 hover:text-teal-500 transition-colors no-underline">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALS -->
+  <div id="property-modal"
+    class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[3000] flex items-center justify-center p-5">
+    <div class="bg-white w-full max-w-4xl max-h-[90vh] rounded-2xl overflow-hidden relative flex flex-col">
+      <button
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-red-500 text-white text-xl z-10 hover:bg-red-600 transition-colors"
+        onclick="closePropertyModal()">×</button>
+
+      <div class="relative h-80 overflow-hidden bg-black">
+        <div id="modal-images" class="flex h-full transition-transform duration-500"></div>
+        <button
+          class="slider-btn prev absolute top-1/2 left-3 -translate-y-1/2 w-11 h-11 rounded-full bg-black/50 text-white text-xl hover:bg-black/70 transition-colors">❮</button>
+        <button
+          class="slider-btn next absolute top-1/2 right-3 -translate-y-1/2 w-11 h-11 rounded-full bg-black/50 text-white text-xl hover:bg-black/70 transition-colors">❯</button>
+        <div id="slider-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2"></div>
+      </div>
+
+      <div class="p-6 overflow-y-auto">
+        <div class="flex justify-between gap-5 mb-4">
+          <div>
+            <h2 id="modal-title" class="text-3xl font-bold text-gray-900"></h2>
+            <p id="modal-location" class="text-slate-500"></p>
+          </div>
+          <div id="modal-price" class="text-3xl font-extrabold text-teal-500"></div>
+        </div>
+
+        <div id="modal-badges" class="flex gap-2.5 mb-4 flex-wrap"></div>
+        <div id="modal-rating" class="font-semibold mb-4"></div>
+
+        <h4 class="font-bold text-lg mb-3">Amenities</h4>
+        <div id="modal-amenities" class="flex gap-2.5 flex-wrap mb-4"></div>
+
+        <p id="modal-description" class="text-gray-600 leading-relaxed"></p>
+      </div>
+
+      <div class="flex gap-4 p-5 border-t border-gray-200 bg-white">
+        <button
+          class="flex-1 px-6 py-3 border-2 border-teal-500 bg-transparent text-teal-500 rounded-xl font-semibold hover:bg-teal-500 hover:text-white transition-all"
+          onclick="contactOwner(currentPropertyId)">Contact Owner</button>
+        <button
+          class="flex-1 px-6 py-3 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-xl font-semibold hover:-translate-y-1 hover:shadow-lg transition-all"
+          onclick="viewDetails(currentPropertyId)">Book Visit</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="contact-owner-modal"
+    class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[3000] flex items-center justify-center p-5">
+    <div class="bg-white w-full max-w-lg rounded-2xl overflow-hidden relative">
+      <button
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-red-500 text-white text-xl z-10 hover:bg-red-600 transition-colors"
+        onclick="closeContactModal()">×</button>
+
+      <div class="p-6">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-gray-900">Contact Owner</h2>
+          <p id="contact-owner-title" class="text-sm text-gray-500"></p>
+        </div>
+
+        <div class="space-y-3 mb-6">
+          <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+            <i class="fas fa-user text-teal-500"></i>
+            <span id="contact-owner-name" class="font-medium"></span>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+            <i class="fas fa-phone text-teal-500"></i>
+            <span id="contact-owner-phone" class="flex-1 font-medium"></span>
+            <button
+              class="px-3 py-1.5 border-2 border-teal-500 text-teal-500 rounded-lg text-sm font-semibold hover:bg-teal-500 hover:text-white transition-all"
+              onclick="copyContactPhone()">Copy</button>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+            <i class="fas fa-envelope text-teal-500"></i>
+            <span id="contact-owner-email" class="font-medium"></span>
+          </div>
+        </div>
+
+        <div class="flex gap-3">
+          <button
+            class="flex-1 px-6 py-3 border-2 border-gray-300 bg-transparent text-gray-700 rounded-xl font-semibold hover:bg-gray-100 transition-all"
+            onclick="closeContactModal()">Close</button>
+          <button
+            class="flex-1 px-6 py-3 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-xl font-semibold hover:-translate-y-1 hover:shadow-lg transition-all"
+            onclick="closeContactModal()">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="visit-modal"
+    class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[3000] flex items-center justify-center p-5">
+    <div class="bg-white w-full max-w-lg rounded-2xl overflow-hidden relative">
+      <div class="flex justify-between items-center p-5 bg-gradient-to-r from-teal-500 to-cyan-500 text-white">
+        <div>
+          <h2 id="visit-property-title" class="text-lg font-bold">Property Name</h2>
+          <p id="visit-contact-name" class="text-sm opacity-90"><i class="fas fa-user mr-1"></i> Property Owner</p>
+        </div>
+        <button class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white text-xl transition-colors"
+          onclick="closeVisitModal()">×</button>
+      </div>
+
+      <div id="visit-form" class="p-6 space-y-4">
+        <div>
+          <label class="block text-sm font-semibold mb-2">Date</label>
+          <input type="date" id="visit-date"
+            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-teal-500 transition-all">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Time</label>
+          <select id="visit-time"
+            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-teal-500 transition-all">
+            <option value="">Select time slot</option>
+            <option>10:00 AM – 12:00 PM</option>
+            <option>12:00 PM – 2:00 PM</option>
+            <option>2:00 PM – 4:00 PM</option>
+            <option>4:00 PM – 6:00 PM</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Your Name</label>
+          <input type="text" id="visit-name" placeholder="Enter your name"
+            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-teal-500 transition-all">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Phone Number</label>
+          <input type="tel" id="visit-phone" placeholder="10-digit mobile number"
+            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-teal-500 transition-all">
+        </div>
+        <button
+          class="w-full py-4 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-xl font-semibold hover:-translate-y-1 hover:shadow-lg transition-all"
+          onclick="confirmVisit()">Confirm Visit Request</button>
+      </div>
+
+      <div id="visit-success" class="hidden p-10 text-center">
+        <div class="text-6xl mb-4">✅</div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">Visit Request Sent</h2>
+        <p class="text-gray-600 mb-6">Owner will contact you shortly</p>
+        <button
+          class="px-8 py-3 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-xl font-semibold hover:-translate-y-1 hover:shadow-lg transition-all"
+          onclick="closeVisitModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========== PROFILE SYSTEM ==========
+    let currentUser = null;
+
+    // Initialize Profile System on page load
+    function initProfileSystem() {
+      const userStr = localStorage.getItem('rentify_user');
+      if (userStr) {
+        try {
+          currentUser = JSON.parse(userStr);
+          showProfileSection();
+        } catch (e) {
+          console.error('Error parsing user data:', e);
+          showAuthButtons();
+        }
+      } else {
+        showAuthButtons();
+      }
+      document.getElementById('profile-menu').classList.add('hidden');
+
+    }
+
+    // Show Profile Section (when logged in)
+    function showProfileSection() {
+      document.getElementById('auth-buttons').classList.add('hidden');
+      document.getElementById('profile-section').classList.remove('hidden');
+
+      // Set user data
+      const initials = getInitials(currentUser.name || 'User');
+      document.getElementById('user-avatar').textContent = initials;
+      document.getElementById('user-name').textContent = currentUser.name || 'User';
+      document.getElementById('menu-user-name').textContent = currentUser.name || 'User';
+      document.getElementById('menu-user-email').textContent = currentUser.email || 'user@email.com';
+    }
+
+    // Show Auth Buttons (when not logged in)
+    function showAuthButtons() {
+      document.getElementById('auth-buttons').classList.remove('hidden');
+      document.getElementById('profile-section').classList.add('hidden');
+    }
+
+    // Get user initials for avatar
+    function getInitials(name) {
+      if (!name) return 'U';
+      return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+    }
+
+    // Toggle Profile Menu
+    document.getElementById('profile-button')?.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const menu = document.getElementById('profile-menu');
+      menu.classList.toggle('hidden');
+    });
+
+    // Close profile menu when clicking outside
+    document.addEventListener('click', function (e) {
+      const profileSection = document.getElementById('profile-section');
+      const profileMenu = document.getElementById('profile-menu');
+
+      if (profileSection && !profileSection.contains(e.target)) {
+        profileMenu?.classList.add('hidden');
+      }
+    });
+
+    // Logout functionality
+    document.getElementById('logout-button')?.addEventListener('click', function () {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('rentify_user');
+        localStorage.removeItem('rentify_token');
+        currentUser = null;
+        showAuthButtons();
+        window.location.reload();
+      }
+    });
+
+    // ========== REST OF THE CODE ==========
+    let map, allProperties = [], filteredProperties = [], currentPage = 1;
+    const PAGE_LIMIT = 12;
+    let usingFallbackData = false, currentPropertyId = null;
+
+    const state = {
+      activeFilters: { location: "", quickType: "", budgetMin: 0, budgetMax: Infinity, priceMin: 0, priceMax: Infinity, selectedTypes: [], minRating: 0 },
+      totalPages: 1,
+      totalResults: 0
+    };
+
+    const wishlistKey = "rentify_wishlist";
+    let isListView = false, pendingScrollToResults = false;
+
+    function getWishlist() {
+      const raw = localStorage.getItem(wishlistKey);
+      try { return raw ? JSON.parse(raw) : []; } catch (e) { return []; }
+    }
+
+    function findPropertyById(id) {
+      return allProperties.find((p) => String(p.id) === String(id));
+    }
+
+    function saveWishlist(items) {
+      localStorage.setItem(wishlistKey, JSON.stringify(items));
+    }
+
+    function isInWishlist(id) {
+      return getWishlist().some((item) => item.id === id);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      initProfileSystem(); // Initialize profile system first
+      initializeApp();
+      initializeMap();
+      fetchPropertiesFromDB(1);
+      setupEventListeners();
+      animateElements();
+      registerOverlayDismissals();
+    });
+
+    function initializeApp() {
+      console.log('Rentify App Initialized');
+      window.addEventListener('scroll', function () {
+        const header = document.querySelector('header');
+        if (window.scrollY > 50) {
+          header.style.background = 'rgba(255, 255, 255, 0.98)';
+          header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+        } else {
+          header.style.background = 'rgba(255, 255, 255, 0.95)';
+          header.style.boxShadow = 'none';
+        }
+      });
+    }
+
+    function initializeMap() {
+      map = L.map('map').setView([21.7645, 72.1519], 13);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+      }).addTo(map);
+
+      const sampleLocations = [
+        { lat: 21.7725, lng: 72.142, title: 'Premium Boys PG - Ghogha Road', price: '₹12,000', type: 'PG' },
+        { lat: 21.755, lng: 72.153, title: 'Student Hostel near Takhteshwar', price: '₹8,500', type: 'Hostel' },
+        { lat: 21.769, lng: 72.165, title: 'Luxury Studio - Subhashnagar', price: '₹18,000', type: 'Studio' },
+        { lat: 21.759, lng: 72.136, title: 'Shared Apartment, Vidhyanagar', price: '₹15,000', type: 'Apartment' },
+        { lat: 21.781, lng: 72.158, title: 'Girls PG, Nari Road', price: '₹10,500', type: 'PG' }
+      ];
+
+      sampleLocations.forEach(location => {
+        const marker = L.marker([location.lat, location.lng]).addTo(map);
+        marker.bindPopup(`
+          <div style="padding: 10px; min-width: 200px;">
+            <h4 style="margin-bottom: 8px; color: #14b8a6;">${location.title}</h4>
+            <p style="margin-bottom: 5px; font-weight: 600; color: #1a202c;">${location.price}/month</p>
+            <p style="margin-bottom: 10px; color: #64748b; font-size: 14px;">${location.type}</p>
+            <button style="background: linear-gradient(135deg, #14b8a6, #06b6d4); color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 12px;">View Details</button>
+          </div>
+        `);
+      });
+    }
+
+    async function fetchPropertiesFromDB(page = 1) {
+      try {
+        currentPage = page;
+        showLoader();
+
+        const params = new URLSearchParams({ page, limit: PAGE_LIMIT });
+        const { location, quickType, budgetMin, budgetMax } = state.activeFilters;
+
+        if (location) params.set("location", location);
+        if (quickType) params.set("type", quickType);
+        if (budgetMin) params.set("minPrice", budgetMin);
+        if (budgetMax !== Infinity) params.set("maxPrice", budgetMax);
+
+        const url = `/api/properties?${params.toString()}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("API failed");
+
+        const data = await res.json();
+        usingFallbackData = false;
+
+        state.totalPages = data.totalPages;
+        state.totalResults = data.total;
+
+        allProperties = data.properties.map((p) => ({
+          id: p._id,
+          title: p.title,
+          type: (p.type || "").toLowerCase(),
+          price: p.rent,
+          contactName: p.contactName || "Property Owner",
+          contactPhone: p.contactPhone || "+91 98765 43210",
+          contactEmail: p.contactEmail || "owner@rentify.com",
+          address: p.address || "",
+          city: p.city || "",
+          location: [p.address, p.city].filter(Boolean).join(", "),
+          gender: p.gender || "any",
+          rating: Number((4 + Math.random()).toFixed(1)),
+          reviews: Math.floor(Math.random() * 50) + 5,
+          amenities: p.amenities || [],
+          features: p.amenities || [],
+          image: p.images?.[0] || "",
+          images: p.images || [],
+          description: p.description || "",
+        }));
+
+        filteredProperties = allProperties;
+
+        renderProperties();
+        renderPagination(state.totalPages, page);
+        updateResultsCount(state.totalResults);
+
+        if (pendingScrollToResults) {
+          setTimeout(scrollToResults, 200);
+        }
+
+        hideLoader();
+      } catch (err) {
+        console.error("❌ API Error:", err);
+        usingFallbackData = true;
+        hideLoader();
+
+        loadSampleProperties();
+        state.totalPages = 1;
+        state.totalResults = filteredProperties.length;
+        updateResultsCount(state.totalResults);
+        document.getElementById("pagination").innerHTML = "";
+
+        if (pendingScrollToResults) {
+          setTimeout(scrollToResults, 200);
+        }
+      }
+    }
+
+    function loadSampleProperties() {
+      allProperties = [
+        { id: 1, title: 'Premium Boys PG near IT Park', type: 'pg', price: 12000, location: 'Ghogha Road, Bhavnagar', rating: 4.2, reviews: 28, features: ['WiFi', 'AC', 'Meals', 'Laundry'], image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=800' },
+        { id: 2, title: 'Student Hostel with Study Room', type: 'hostel', price: 8500, location: 'Takhteshwar, Bhavnagar', rating: 4.8, reviews: 45, features: ['WiFi', 'Study Room', 'Security', 'Gym'], image: 'https://images.unsplash.com/photo-1560184897-ae75f418493e?q=80&w=800' },
+        { id: 3, title: 'Luxury Studio Apartment', type: 'studio', price: 18000, location: 'Subhashnagar, Bhavnagar', rating: 4.5, reviews: 32, features: ['Furnished', 'AC', 'Parking', 'Balcony'], image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=800' }
+      ];
+
+      applyActiveFilters();
+      state.totalResults = filteredProperties.length;
+      renderProperties();
+    }
+
+    function setupEventListeners() {
+      const searchBtn = document.getElementById('search-btn');
+      if (searchBtn) searchBtn.addEventListener('click', handleSearch);
+
+      const locationInput = document.getElementById('search-location');
+      if (locationInput) {
+        locationInput.addEventListener('keypress', function (e) {
+          if (e.key === 'Enter') handleSearch();
+        });
+      }
+
+      const applyBtn = document.getElementById('apply-btn');
+      if (applyBtn) applyBtn.addEventListener('click', applyFilters);
+
+      const resetBtn = document.getElementById('reset-filters');
+      if (resetBtn) resetBtn.addEventListener('click', resetFilters);
+
+      const tags = document.querySelectorAll('.tag');
+      tags.forEach(tag => {
+        tag.addEventListener('click', function () {
+          const location = this.dataset.location || this.textContent.trim();
+          document.getElementById('search-location').value = location;
+          handleSearch();
+        });
+      });
+
+      const viewToggle = document.getElementById('view-toggle');
+      if (viewToggle) {
+        viewToggle.addEventListener('click', () => {
+          isListView = !isListView;
+          const icon = viewToggle.querySelector('i');
+          const label = viewToggle.querySelector('span');
+          if (icon) icon.className = isListView ? 'fas fa-list' : 'fas fa-th-large';
+          if (label) label.textContent = isListView ? 'List View' : 'Grid View';
+          renderProperties();
+        });
+      }
+
+      setupPropertyCardListeners();
+    }
+
+    function handleSearch() {
+      pendingScrollToResults = true;
+
+      const locationInput = document.getElementById('search-location');
+      const typeSelect = document.getElementById('quick-type');
+      const budgetSelect = document.getElementById('quick-budget');
+
+      const location = locationInput ? locationInput.value.trim() : '';
+      const typeRaw = typeSelect ? typeSelect.value : '';
+      const budget = budgetSelect ? budgetSelect.value : '';
+
+      const type = typeRaw ? typeRaw.toLowerCase() : "";
+
+      let budgetMin = 0, budgetMax = Infinity;
+      if (budget) {
+        const [min, max] = budget.split("-").map(Number);
+        budgetMin = Number.isFinite(min) ? min : 0;
+        budgetMax = Number.isFinite(max) ? max : Infinity;
+      }
+
+      state.activeFilters = {
+        ...state.activeFilters,
+        location: location.toLowerCase(),
+        quickType: type,
+        budgetMin,
+        budgetMax,
+      };
+
+      fetchPropertiesFromDB(1);
+    }
+
+    function applyFilters() {
+      pendingScrollToResults = true;
+      const minPrice = parseInt(document.getElementById('price-min').value) || 0;
+      const maxPrice = parseInt(document.getElementById('price-max').value) || Infinity;
+
+      const typeCheckboxes = document.querySelectorAll('.type-checkbox:checked');
+      const selectedTypes = Array.from(typeCheckboxes).map(cb => cb.value.toLowerCase());
+
+      const ratingCheckboxes = document.querySelectorAll('.rating-checkbox:checked');
+      const minRating = ratingCheckboxes.length > 0 ?
+        Math.min(...Array.from(ratingCheckboxes).map(cb => parseFloat(cb.value))) : 0;
+
+      state.activeFilters = {
+        ...state.activeFilters,
+        priceMin: minPrice,
+        priceMax: maxPrice,
+        selectedTypes,
+        minRating,
+      };
+
+      applyActiveFilters();
+      renderProperties();
+      updateResultsCount();
+      renderPagination(state.totalPages, currentPage);
+      if (pendingScrollToResults) scrollToResults();
+    }
+
+    function applyActiveFilters() {
+      const { location, quickType, budgetMin, budgetMax, priceMin, priceMax, selectedTypes, minRating } = state.activeFilters;
+
+      filteredProperties = allProperties.filter((property) => {
+        let matches = true;
+
+        if (location) {
+          const searchLower = location.toLowerCase().trim();
+          const searchableText = [property.title || "", property.address || "", property.city || "", property.location || ""].join(" ").toLowerCase();
+          if (!searchableText.includes(searchLower)) matches = false;
+        }
+
+        if (quickType && property.type !== quickType.toLowerCase()) matches = false;
+
+        if (Number.isFinite(budgetMin) && Number.isFinite(budgetMax) && budgetMax !== Infinity) {
+          if (!(property.price >= budgetMin && property.price <= budgetMax)) matches = false;
+        }
+
+        if (Number.isFinite(priceMin) && property.price < priceMin) matches = false;
+        if (Number.isFinite(priceMax) && priceMax !== Infinity && property.price > priceMax) matches = false;
+
+        if (selectedTypes.length && !selectedTypes.includes(property.type)) matches = false;
+
+        if (minRating && property.rating < minRating) matches = false;
+
+        return matches;
+      });
+    }
+
+    function resetFilters() {
+      pendingScrollToResults = true;
+      document.getElementById('price-min').value = '';
+      document.getElementById('price-max').value = '';
+      document.querySelectorAll('.type-checkbox').forEach(cb => cb.checked = false);
+      document.querySelectorAll('.rating-checkbox').forEach(cb => cb.checked = false);
+      document.getElementById('search-location').value = '';
+      document.getElementById('quick-type').value = '';
+      document.getElementById('quick-budget').value = '';
+
+      state.activeFilters = { location: "", quickType: "", budgetMin: 0, budgetMax: Infinity, priceMin: 0, priceMax: Infinity, selectedTypes: [], minRating: 0 };
+
+      fetchPropertiesFromDB(1);
+    }
+
+    function renderProperties() {
+      const grid = document.getElementById('listings-grid');
+      if (grid) {
+        grid.className = isListView ? 'flex flex-col gap-5' : 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8';
+      }
+
+      if (filteredProperties.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-16">
+            <div class="text-5xl text-gray-200 mb-5">
+              <i class="fas fa-search"></i>
+            </div>
+            <h3 class="text-2xl text-gray-700 font-bold mb-2.5">No properties found</h3>
+            <p class="text-slate-500 mb-5">Try adjusting your filters or search criteria</p>
+            <button onclick="resetFilters()" class="px-6 py-3 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-xl font-semibold hover:-translate-y-1 hover:shadow-lg transition-all">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filteredProperties.map(property => `
+        <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:-translate-y-3 hover:shadow-2xl transition-all duration-300 ${isListView ? 'grid grid-cols-[320px_1fr]' : ''}" data-id="${property.id}">
+          <div class="relative ${isListView ? 'h-full' : 'h-56'}">
+            <img src="${property.image}" alt="${property.title}" loading="lazy" class="w-full h-full object-cover">
+            <div class="absolute top-4 right-4 px-3 py-1 bg-teal-500/90 text-white text-xs font-semibold rounded-full">${property.type.toUpperCase()}</div>
+            <div class="absolute top-4 left-4 w-9 h-9 bg-white/90 rounded-full flex items-center justify-center cursor-pointer hover:bg-white transition-all" data-role="favorite" data-id="${property.id}">
+              <i class="far fa-heart text-gray-700"></i>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="text-2xl font-extrabold text-teal-500 mb-2">₹${property.price.toLocaleString()}<span class="text-sm font-normal">/month</span></div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">${property.title}</h3>
+            <div class="flex items-center gap-2 text-slate-500 text-sm mb-4">
+              <i class="fas fa-map-marker-alt"></i>
+              ${property.location}
+            </div>
+            <div class="flex flex-wrap gap-2 mb-5">
+              ${property.features.map(feature => `<span class="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-xl text-xs font-medium">${feature}</span>`).join('')}
+            </div>
+            <div class="flex items-center gap-2 mb-5">
+              <div class="text-yellow-400">${generateStars(property.rating)}</div>
+              <span class="text-sm text-slate-500">${property.rating} (${property.reviews} reviews)</span>
+            </div>
+            <div class="flex gap-3">
+              <button
+                class="flex-1 px-3 py-2 border border-teal-500 text-teal-600 rounded-lg 
+                       text-sm font-medium hover:bg-teal-500 hover:text-white transition-all"
+                onclick="viewDetails('${property.id}')">
+                View Details
+              </button>
+
+              <button
+                class="flex-1 px-3 py-2 bg-teal-500 text-white rounded-lg 
+                       text-sm font-medium hover:bg-teal-600 transition-all"
+                onclick="contactOwner('${property.id}')">
+                Contact Owner
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      setupPropertyCardListeners();
+      applyImageFallbacks();
+      updateHeartIcons();
+    }
+
+    function renderPagination(totalPages, current) {
+      if (usingFallbackData) return;
+
+      const container = document.getElementById("pagination");
+      container.innerHTML = "";
+
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement("button");
+        btn.innerText = i;
+        btn.className = `mx-1 px-4 py-2 rounded-lg ${i === current ? 'bg-teal-500 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'} transition-all`;
+        btn.onclick = () => goToPage(i);
+        container.appendChild(btn);
+      }
+    }
+
+    function goToPage(page) {
+      fetchPropertiesFromDB(page);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setupPropertyCardListeners() {
+      const favoriteButtons = document.querySelectorAll('[data-role="favorite"]');
+      favoriteButtons.forEach(btn => {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const id = this.dataset.id;
+          toggleWishlist(id);
+        });
+      });
+    }
+
+    function generateStars(rating) {
+      const fullStars = Math.floor(rating);
+      const hasHalfStar = rating % 1 >= 0.5;
+      const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+
+      return [
+        ...Array(fullStars).fill('<i class="fas fa-star"></i>'),
+        ...(hasHalfStar ? ['<i class="fas fa-star-half-alt"></i>'] : []),
+        ...Array(emptyStars).fill('<i class="far fa-star"></i>')
+      ].join('');
+    }
+
+    function applyImageFallbacks() {
+      const fallbackSvg = `data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='220' viewBox='0 0 400 220'%3E%3Crect width='100%25' height='100%25' fill='%23f3f4f6'/%3E%3Cg fill='%239ca3af'%3E%3Ccircle cx='150' cy='80' r='20'/%3E%3Cpath d='M180 140 L120 100 L80 120 L40 180 L360 180 L320 120 L280 140 L240 100 L180 140'/%3E%3C/g%3E%3Ctext x='50%25' y='75%25' text-anchor='middle' fill='%23374151' font-family='Inter, sans-serif' font-size='14'%3EImage not available%3C/text%3E%3C/svg%3E`;
+
+      document.querySelectorAll('[data-id] img').forEach(img => {
+        if (!img.dataset.fbf) {
+          img.dataset.fbf = '1';
+          img.onerror = function () {
+            this.src = fallbackSvg;
+            this.style.backgroundColor = '#f3f4f6';
+          };
+          if (img.complete && img.naturalWidth === 0) {
+            img.src = fallbackSvg;
+            img.style.backgroundColor = '#f3f4f6';
+          }
+        }
+      });
+    }
+
+    function updateResultsCount(total) {
+      const countElement = document.getElementById('results-count');
+      const countValue = total ?? state.totalResults ?? filteredProperties.length;
+      countElement.textContent = `Showing ${countValue} Properties`;
+    }
+
+    function showLoader() {
+      document.getElementById('loader').classList.remove('hidden');
+      document.getElementById('listings-grid').style.opacity = '0.5';
+    }
+
+    function hideLoader() {
+      document.getElementById('loader').classList.add('hidden');
+      document.getElementById('listings-grid').style.opacity = '1';
+    }
+
+    function viewDetails(propertyId) {
+      window.location.href = `property_detail.html?id=${propertyId}`;
+    }
+
+    function contactOwner(propertyId) {
+      const property = findPropertyById(propertyId);
+      if (!property) {
+        alert("Property not found");
+        return;
+      }
+      openContactModal(property);
+    }
+
+    function toggleWishlist(propertyId) {
+      const property = findPropertyById(propertyId) || filteredProperties.find((p) => String(p.id) === String(propertyId));
+      if (!property) return;
+      const wishlist = getWishlist();
+      const exists = wishlist.some((item) => item.id === propertyId);
+      const next = exists
+        ? wishlist.filter((item) => item.id !== propertyId)
+        : [...wishlist, {
+          id: property.id,
+          title: property.title,
+          price: property.price,
+          location: property.location,
+          image: property.image,
+          type: property.type,
+          features: property.features || [],
+          rating: property.rating,
+          reviews: property.reviews,
+        }];
+      saveWishlist(next);
+      updateHeartIcons();
+    }
+
+    function updateHeartIcons() {
+      const wishlist = getWishlist();
+      document.querySelectorAll('[data-role="favorite"]').forEach((btn) => {
+        const id = btn.dataset.id;
+        const icon = btn.querySelector('i');
+        const active = wishlist.some((item) => String(item.id) === String(id));
+        if (icon) {
+          icon.classList.toggle('fas', active);
+          icon.classList.toggle('far', !active);
+          icon.style.color = active ? '#ef4444' : '';
+        }
+      });
+    }
+
+    function scrollToResults() {
+      const results = document.querySelector('#properties');
+      if (results) {
+        results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      pendingScrollToResults = false;
+    }
+
+    function animateElements() {
+      const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.animate-fade-up').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'all 0.8s ease-out';
+        observer.observe(el);
+      });
+    }
+
+    function openContactModal(property) {
+      const modal = document.getElementById("contact-owner-modal");
+      if (!modal) return;
+      document.getElementById("contact-owner-title").innerText = property.title || "Property";
+      document.getElementById("contact-owner-name").innerText = property.contactName || "Property Owner";
+      document.getElementById("contact-owner-phone").innerText = property.contactPhone || "+91 98765 43210";
+      document.getElementById("contact-owner-email").innerText = property.contactEmail || "owner@rentify.com";
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById("contact-owner-modal");
+      modal?.classList.add("hidden");
+      document.body.style.overflow = "auto";
+    }
+
+    function copyContactPhone() {
+      const phone = document.getElementById("contact-owner-phone")?.innerText;
+      if (!phone) return;
+      navigator.clipboard?.writeText(phone);
+      alert("Copied phone to clipboard");
+    }
+
+    function closePropertyModal() {
+      document.getElementById("property-modal").classList.add("hidden");
+      document.body.style.overflow = "auto";
+    }
+
+    function closeVisitModal() {
+      document.getElementById("visit-modal").classList.add("hidden");
+      document.body.style.overflow = "auto";
+    }
+
+    function confirmVisit() {
+      const date = document.getElementById("visit-date").value;
+      const time = document.getElementById("visit-time").value;
+      const name = document.getElementById("visit-name").value;
+      const phone = document.getElementById("visit-phone").value;
+
+      if (!date || !time || !name || !phone) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      document.getElementById("visit-form").classList.add("hidden");
+      document.getElementById("visit-success").classList.remove("hidden");
+    }
+
+    function registerOverlayDismissals() {
+      ["property-modal", "visit-modal", "contact-owner-modal"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("click", (e) => {
+          if (e.target === el) {
+            if (id === "property-modal") closePropertyModal();
+            if (id === "visit-modal") closeVisitModal();
+            if (id === "contact-owner-modal") closeContactModal();
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closePropertyModal();
+          closeVisitModal();
+          closeContactModal();
+        }
+      });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    console.log('Rentify - Your perfect accommodation awaits! 🏠');
+  </script>
+
+</body>
+
+</html>

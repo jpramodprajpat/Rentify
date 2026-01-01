@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Profile Button Demo — Rentify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="./assets/css/Styles.css"/>
+    <link rel="stylesheet" href="./assets/css/style.css"/>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header Styles - Same as index.html */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #14b8a6, #06b6d4, #3b82f6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 10px 25px rgba(20, 184, 166, 0.3);
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #14b8a6, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-subtitle {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: -5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+            flex-grow: 1;
+            justify-content: center;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 15px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #14b8a6;
+            transform: translateY(-2px);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: #475569;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #14b8a6, #06b6d4);
+            color: white;
+            box-shadow: 0 10px 25px rgba(20, 184, 166, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Main content */
+        .main-content {
+            padding: 120px 20px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .demo-section {
+            background: white;
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .demo-title {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #14b8a6, #06b6d4, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+        }
+
+        .demo-description {
+            font-size: 1.2rem;
+            color: #64748b;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.7;
+        }
+
+        .demo-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 3rem;
+        }
+
+        .step-card {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: left;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #14b8a6, #06b6d4);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-description {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .login-demo {
+            background: linear-gradient(135deg, #14b8a6, #06b6d4);
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            margin-top: 3rem;
+        }
+
+        .login-demo h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .login-demo button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .login-demo button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header with same structure as other pages -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div>
+                    <div class="logo-text">Rentify</div>
+                    <div class="logo-subtitle">PG • Hostel • Flat</div>
+                </div>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="list-property.html">List Property</a>
+            </nav>
+
+            <!-- This nav-actions container is where the profile button will appear -->
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <a href="signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="demo-section">
+            <h1 class="demo-title">Profile Button Demo</h1>
+            <p class="demo-description">
+                This page demonstrates the universal profile button system that works across all pages in Rentify. 
+                Once you're logged in, the Login/Sign Up buttons will be automatically replaced with a beautiful 
+                profile button containing your initials.
+            </p>
+
+            <div class="demo-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Login First</h3>
+                    <p class="step-description">
+                        Click the Login button above or use the demo login button below to simulate logging in. 
+                        The system will detect when you're logged in.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Profile Button Appears</h3>
+                    <p class="step-description">
+                        Once logged in, the Login/Sign Up buttons will automatically be replaced with a circular 
+                        profile button showing your initials (e.g., "JS" for John Smith).
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Access Profile Menu</h3>
+                    <p class="step-description">
+                        Click the profile button to open a beautiful modal with options like Manage Properties, 
+                        Edit Profile, Settings, Help, and Logout.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Works Everywhere</h3>
+                    <p class="step-description">
+                        Navigate to any page (Home, About, Contact) and the profile button will appear consistently 
+                        on every page that has a nav-actions container.
+                    </p>
+                </div>
+            </div>
+
+            <div class="login-demo">
+                <h3>Demo Login (No Backend Required)</h3>
+                <p>You have multiple ways to test the login system:</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin: 20px 0;">
+                    <button onclick="simulateLogin('tenant')">Quick Login as Student</button>
+                    <button onclick="simulateLogin('owner')">Quick Login as Owner</button>
+                    <button onclick="clearLogin()">Logout</button>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.3); padding: 20px; border-radius: 12px; margin-top: 20px; text-align: left;">
+                    <h4 style="margin-bottom: 10px; color: #1a202c;">📝 Test via Login Pages:</h4>
+                    <p style="margin-bottom: 10px;"><strong>Go to:</strong> <a href="login.html" style="color: #14b8a6;">login.html</a> or <a href="signup.html" style="color: #14b8a6;">signup.html</a></p>
+                    <p style="margin-bottom: 5px;"><strong>Use any email/password:</strong></p>
+                    <ul style="margin: 5px 0 10px 20px; font-size: 14px;">
+                        <li><code>test@example.com</code> → Student profile</li>
+                        <li><code>owner@example.com</code> → Owner profile</li>
+                        <li><code>Any other email</code> → Regular user profile</li>
+                    </ul>
+                    <p style="font-size: 14px; color: #64748b;">💡 Since no backend is running, all login attempts will use demo mode</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; padding: 2rem; background: #fff3cd; border-radius: 12px; border-left: 4px solid #ffc107;">
+                <p><strong>Note:</strong> This demo page showcases the profile button functionality. The profile button automatically detects login status from localStorage and works universally across all pages. No backend integration is required for the UI to function.</p>
+            </div>
+            
+            <div style="margin-top: 2rem; padding: 2rem; background: #d4edda; border-radius: 12px; border-left: 4px solid #28a745;">
+                <h4 style="color: #155724; margin-bottom: 1rem;">✅ Recent Fixes Applied:</h4>
+                <ul style="color: #155724; margin: 0; padding-left: 1.5rem;">
+                    <li><strong>Login Page:</strong> Now properly redirects to home page after login (with demo fallback if backend unavailable)</li>
+                    <li><strong>Profile Modal:</strong> Added dedicated Logout option in the menu section (red color, with icon)</li>
+                    <li><strong>Image System:</strong> Fixed photo fallback system with generated SVG placeholders when images fail to load</li>
+                    <li><strong>Universal Compatibility:</strong> Profile button works on ALL pages (Home, About, Contact, etc.)</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Include the universal profile system -->
+    <script src="assets/js/script.js" defer></script>
+
+    <script>
+        // Demo functions to simulate login
+        function simulateLogin(userType) {
+            const demoUser = {
+                firstName: userType === 'owner' ? 'John' : 'Sarah',
+                lastName: userType === 'owner' ? 'Smith' : 'Johnson', 
+                email: userType === 'owner' ? 'john.smith@gmail.com' : 'sarah.johnson@gmail.com',
+                role: userType,
+                phone: '+91 98765 43210'
+            };
+
+            // Save to localStorage (this is what the real login would do)
+            localStorage.setItem('rentify_user', JSON.stringify(demoUser));
+            localStorage.setItem('rentify_token', 'demo-token-12345');
+
+            // Reload the page to show the profile button
+            alert(`✅ Logged in as ${demoUser.firstName} ${demoUser.lastName} (${userType})\n\nThe page will reload and you'll see your profile button in the header!`);
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
+        }
+
+        function clearLogin() {
+            localStorage.removeItem('rentify_user');
+            localStorage.removeItem('rentify_token');
+            
+            alert('👋 Logged out successfully!\n\nThe page will reload and you\'ll see the Login/Sign Up buttons again.');
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
+        }
+
+        // Show current login status
+        document.addEventListener('DOMContentLoaded', function() {
+            const userStr = localStorage.getItem('rentify_user');
+            if (userStr) {
+                const user = JSON.parse(userStr);
+                console.log('✅ Currently logged in as:', user.firstName, user.lastName, `(${user.role})`);
+            } else {
+                console.log('ℹ️ Not currently logged in. Use the demo buttons to simulate login.');
+            }
+        });
+    </script>
+</body>
+</html>

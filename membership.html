@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Membership Plans - Rentify</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ============ THEME & RESET ============ */
+    :root {
+      --primary: #14b8a6;
+      --secondary: #06b6d4;
+      --dark: #0f172a;
+      --gold: #fbbf24;
+      --gold-dark: #f59e0b;
+      --diamond: #e0f2fe;
+      --diamond-glow: #38bdf8;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, Arial, sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* ============ ANIMATIONS ============ */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes shine {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes goldShine {
+      0% {
+        box-shadow: 0 0 20px rgba(251, 191, 36, 0.3),
+                    0 0 40px rgba(251, 191, 36, 0.2),
+                    inset 0 0 20px rgba(251, 191, 36, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(251, 191, 36, 0.6),
+                    0 0 80px rgba(251, 191, 36, 0.4),
+                    inset 0 0 40px rgba(251, 191, 36, 0.2);
+      }
+      100% {
+        box-shadow: 0 0 20px rgba(251, 191, 36, 0.3),
+                    0 0 40px rgba(251, 191, 36, 0.2),
+                    inset 0 0 20px rgba(251, 191, 36, 0.1);
+      }
+    }
+
+    @keyframes diamondShine {
+      0% {
+        box-shadow: 0 0 30px rgba(56, 189, 248, 0.4),
+                    0 0 60px rgba(56, 189, 248, 0.3),
+                    inset 0 0 30px rgba(56, 189, 248, 0.2);
+      }
+      50% {
+        box-shadow: 0 0 60px rgba(56, 189, 248, 0.7),
+                    0 0 120px rgba(56, 189, 248, 0.5),
+                    inset 0 0 60px rgba(56, 189, 248, 0.3);
+      }
+      100% {
+        box-shadow: 0 0 30px rgba(56, 189, 248, 0.4),
+                    0 0 60px rgba(56, 189, 248, 0.3),
+                    inset 0 0 30px rgba(56, 189, 248, 0.2);
+      }
+    }
+
+    @keyframes sparkle {
+      0%, 100% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1) rotate(180deg);
+      }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ============ HEADER ============ */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+      animation: slideInDown 0.6s ease-out;
+    }
+
+    header .wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #0f172a;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .logo-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #14b8a6, #06b6d4);
+      color: white;
+      font-size: 20px;
+      box-shadow: 0 10px 25px rgba(20, 184, 166, 0.3);
+    }
+
+    .logo-text {
+      font-weight: 800;
+      line-height: 1.2;
+      font-size: 24px;
+      background: linear-gradient(135deg, #14b8a6, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo-subtitle {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* ============ CONTAINER ============ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 24px 100px;
+    }
+
+    /* ============ HERO SECTION ============ */
+    .hero {
+      text-align: center;
+      margin-bottom: 60px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(59, 130, 246, 0.1));
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 20px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      margin: 0 0 20px 0;
+      background: linear-gradient(135deg, #14b8a6, #06b6d4, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      color: #475569;
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ============ STATUS BANNER ============ */
+    .banner {
+      background: linear-gradient(135deg, #ecfeff, #cffafe);
+      border: 2px solid #06b6d4;
+      color: #0c4a6e;
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.2);
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .banner strong {
+      color: var(--primary);
+    }
+
+    /* ============ PLANS GRID ============ */
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+      perspective: 1000px;
+    }
+
+    /* ============ CARD STYLES ============ */
+    .card {
+      background: white;
+      border: 2px solid #e5e7eb;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: fadeInUp 0.8s ease-out backwards;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.2s; }
+    .card:nth-child(3) { animation-delay: 0.3s; }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    /* ============ BASIC TIER ============ */
+    .card.basic {
+      border-color: #94a3b8;
+    }
+
+    .card.basic:hover {
+      box-shadow: 0 20px 50px rgba(148, 163, 184, 0.3);
+    }
+
+    .card.basic .plan-icon {
+      background: linear-gradient(135deg, #64748b, #94a3b8);
+    }
+
+    /* ============ GOLD TIER ============ */
+    .card.gold {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, #fffbeb, #fef3c7, #fff);
+      animation: goldShine 3s ease-in-out infinite;
+      position: relative;
+    }
+
+    .card.gold::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.5) 50%,
+        transparent 70%
+      );
+      animation: shine 3s infinite;
+    }
+
+    .card.gold .plan-icon {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      box-shadow: 0 10px 30px rgba(251, 191, 36, 0.5);
+    }
+
+    .card.gold .sparkles {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 20px;
+      color: var(--gold);
+      animation: sparkle 2s ease-in-out infinite;
+    }
+
+    /* ============ DIAMOND TIER ============ */
+    .card.diamond {
+      border-color: var(--diamond-glow);
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe, #fff);
+      background-size: 200% 200%;
+      animation: diamondShine 3s ease-in-out infinite, gradientShift 5s ease infinite;
+      position: relative;
+    }
+
+    .card.diamond::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(56, 189, 248, 0.4) 50%,
+        transparent 70%
+      );
+      animation: shine 2s infinite;
+    }
+
+    .card.diamond .plan-icon {
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.6);
+    }
+
+    .card.diamond .sparkles {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 24px;
+      color: var(--diamond-glow);
+      animation: sparkle 1.5s ease-in-out infinite;
+    }
+
+    /* ============ POPULAR BADGE ============ */
+    .popular-badge {
+      position: absolute;
+      top: -12px;
+      right: 30px;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 25px rgba(239, 68, 68, 0.4);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* ============ CARD CONTENT ============ */
+    .plan-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .plan-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .plan-info h3 {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 0 0 5px 0;
+      color: #0f172a;
+    }
+
+    .plan-subtitle {
+      font-size: 14px;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .price {
+      font-size: 48px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #14b8a6, #06b6d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 20px 0;
+      position: relative;
+      z-index: 1;
+      line-height: 1;
+    }
+
+    .card.gold .price {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card.diamond .price {
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .price-period {
+      font-size: 18px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .features {
+      margin: 25px 0 30px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .features ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .features li {
+      padding: 12px 0;
+      color: #475569;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      transition: all 0.3s ease;
+    }
+
+    .features li:last-child {
+      border-bottom: none;
+    }
+
+    .features li:hover {
+      color: var(--primary);
+      transform: translateX(5px);
+    }
+
+    .features li i {
+      color: var(--primary);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .card.gold .features li i {
+      color: var(--gold);
+    }
+
+    .card.diamond .features li i {
+      color: var(--diamond-glow);
+    }
+
+    .features li strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    /* ============ BUTTONS ============ */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 16px 24px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:hover::before {
+      width: 400px;
+      height: 400px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #14b8a6, #06b6d4);
+      color: white;
+      box-shadow: 0 10px 25px rgba(20, 184, 166, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(20, 184, 166, 0.4);
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .card.gold .btn-primary {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      box-shadow: 0 10px 25px rgba(251, 191, 36, 0.4);
+    }
+
+    .card.gold .btn-outline {
+      color: var(--gold-dark);
+      border-color: var(--gold);
+    }
+
+    .card.gold .btn-outline:hover {
+      background: var(--gold);
+      color: white;
+    }
+
+    .card.diamond .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+    }
+
+    .card.diamond .btn-outline {
+      color: var(--diamond-glow);
+      border-color: var(--diamond-glow);
+    }
+
+    .card.diamond .btn-outline:hover {
+      background: var(--diamond-glow);
+      color: white;
+    }
+
+    /* ============ PAYMENT MODAL ============ */
+    #pay-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeInUp 0.3s ease-out;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 24px;
+      max-width: 500px;
+      width: 92%;
+      padding: 35px;
+      border: 2px solid #e5e7eb;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 0.4s ease-out;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #14b8a6, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .modal-header .btn-outline {
+      padding: 8px 16px;
+      font-size: 14px;
+    }
+
+    #pay-summary {
+      margin: 20px 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+      border-radius: 12px;
+      color: #334155;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 25px;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .plans {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .container {
+        padding: 40px 16px 60px;
+      }
+
+      .card {
+        padding: 25px;
+      }
+
+      .plan-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+      }
+
+      .plan-info h3 {
+        font-size: 22px;
+      }
+
+      .price {
+        font-size: 36px;
+      }
+    }
+
+    /* ============ LOADING SPINNER ============ */
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid #e5e7eb;
+      border-top: 4px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 40px auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      text-align: center;
+      color: #64748b;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fas fa-home"></i></div>
+        <div>
+          <div class="logo-text">Rentify</div>
+          <div class="logo-subtitle">Premium Membership</div>
+        </div>
+      </a>
+    </div>
+    <div class="wrap">
+      <a href="property_admin.html" class="btn btn-outline">
+        <i class="fas fa-tachometer-alt"></i>
+        Owner Dashboard
+      </a>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- HERO SECTION -->
+    <div class="hero">
+      <div class="hero-badge">
+        <i class="fas fa-crown"></i>
+        <span>Unlock Premium Features</span>
+      </div>
+      <h1>Choose Your Perfect Plan</h1>
+      <p>List unlimited properties, showcase your listings, and grow your rental business with our flexible membership plans.</p>
+    </div>
+
+    <!-- STATUS BANNER -->
+    <div id="status" class="banner" style="display:none"></div>
+
+    <!-- PLANS GRID -->
+    <div id="plans" class="plans">
+      <!-- Loading spinner -->
+      <div style="grid-column: 1/-1; text-align: center;">
+        <div class="spinner"></div>
+        <div class="loading-text">Loading premium plans...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOCK PAYMENT MODAL -->
+  <div id="pay-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fas fa-credit-card"></i> Secure Checkout</h3>
+        <button id="pay-close" class="btn btn-outline">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div id="pay-summary"></div>
+      <div class="modal-actions">
+        <button id="pay-cancel" class="btn btn-outline">
+          <i class="fas fa-times"></i>
+          Cancel
+        </button>
+        <button id="pay-now" class="btn btn-primary">
+          <i class="fas fa-check"></i>
+          Complete Payment
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = 'http://localhost:4000';
+    
+    function getToken() { 
+      return localStorage.getItem('rentify_token'); 
+    }
+    
+    function requireAuth() { 
+      const t = getToken(); 
+      if (!t) { 
+        localStorage.setItem('redirect_after_login', 'membership.html'); 
+        window.location.href = 'login.html'; 
+        return false;
+      } 
+      return true; 
+    }
+
+    // Mock/Fallback plans data
+    const MOCK_PLANS = [
+      {
+        key: 'basic',
+        name: 'Basic',
+        maxProperties: 5,
+        canShowcase: false,
+        canAdvertise: false,
+        prices: { month: 299, year: 2999 }
+      },
+      {
+        key: 'gold',
+        name: 'Gold',
+        maxProperties: 20,
+        canShowcase: true,
+        canAdvertise: false,
+        prices: { month: 799, year: 7999 }
+      },
+      {
+        key: 'diamond',
+        name: 'Diamond',
+        maxProperties: 100,
+        canShowcase: true,
+        canAdvertise: true,
+        prices: { month: 1999, year: 19999 }
+      }
+    ];
+
+    // Determine tier class based on plan key
+    function getTierClass(planKey) {
+      const key = planKey.toLowerCase();
+      if (key.includes('gold') || key.includes('premium')) return 'gold';
+      if (key.includes('diamond') || key.includes('platinum')) return 'diamond';
+      return 'basic';
+    }
+
+    // Get icon for plan
+    function getPlanIcon(planKey) {
+      const key = planKey.toLowerCase();
+      if (key.includes('diamond') || key.includes('platinum')) return 'fas fa-gem';
+      if (key.includes('gold') || key.includes('premium')) return 'fas fa-crown';
+      return 'fas fa-star';
+    }
+
+    // Generate plan card HTML
+    function planCard(p, index) {
+      const monthly = p.prices?.month || 0;
+      const yearly = p.prices?.year || 0;
+      const tierClass = getTierClass(p.key);
+      const icon = getPlanIcon(p.key);
+      const isPopular = index === 1; // Middle plan is popular
+      
+      const features = [];
+      features.push(`<li><i class="fas fa-check-circle"></i><strong>${p.maxProperties}</strong> property listings</li>`);
+      features.push(`<li><i class="fas ${p.canShowcase ? 'fa-check-circle' : 'fa-times-circle'}" style="color: ${p.canShowcase ? '' : '#94a3b8'}"></i>${p.canShowcase ? '<strong>Showcase badge</strong> included' : 'No showcase badge'}</li>`);
+      features.push(`<li><i class="fas ${p.canAdvertise ? 'fa-check-circle' : 'fa-times-circle'}" style="color: ${p.canAdvertise ? '' : '#94a3b8'}"></i>${p.canAdvertise ? '<strong>Advertisement</strong> allowed' : 'No advertisements'}</li>`);
+      features.push(`<li><i class="fas fa-check-circle"></i><strong>Hostel listing</strong> included</li>`);
+      features.push(`<li><i class="fas fa-check-circle"></i>24/7 Support</li>`);
+      features.push(`<li><i class="fas fa-check-circle"></i>Priority listing</li>`);
+
+      const sparkles = tierClass === 'gold' ? '<div class="sparkles">✨</div>' : 
+                       tierClass === 'diamond' ? '<div class="sparkles">💎</div>' : '';
+
+      return `
+        <div class="card ${tierClass}">
+          ${isPopular ? '<div class="popular-badge">🔥 Most Popular</div>' : ''}
+          ${sparkles}
+          
+          <div class="plan-header">
+            <div class="plan-icon">
+              <i class="${icon}"></i>
+            </div>
+            <div class="plan-info">
+              <h3>${p.name}</h3>
+              <div class="plan-subtitle">Perfect for ${p.maxProperties <= 5 ? 'starters' : p.maxProperties <= 20 ? 'professionals' : 'enterprises'}</div>
+            </div>
+          </div>
+
+          <div class="features">
+            <ul>${features.join('')}</ul>
+          </div>
+
+          <div class="grid-2">
+            <button class="btn btn-primary" data-mock-buy data-plan="${p.key}" data-cycle="month">
+              <i class="fas fa-bolt"></i>
+              1 Month – ₹${monthly.toLocaleString()}
+            </button>
+            <button class="btn btn-outline" data-mock-buy data-plan="${p.key}" data-cycle="year">
+              <i class="fas fa-calendar-alt"></i>
+              1 Year – ₹${yearly.toLocaleString()}
+              ${yearly < monthly * 10 ? '<span style="font-size:12px;margin-left:4px;">(Save ' + Math.round((1 - yearly/(monthly*12)) * 100) + '%)</span>' : ''}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    async function load() {
+      if (!requireAuth()) return;
+      
+      const token = getToken();
+      const plansContainer = document.getElementById('plans');
+      let plans = [];
+      let meData = {};
+      let usingMockData = false;
+      
+      try {
+        // Try to fetch from API first
+        const plansResponse = await fetch(`${API}/api/memberships/plans`)
+          .then(r => {
+            if (!r.ok) throw new Error('API not available');
+            return r.json();
+          })
+          .catch(() => null);
+
+        if (plansResponse && (plansResponse.plans || plansResponse.length > 0)) {
+          plans = Array.isArray(plansResponse.plans) ? plansResponse.plans : 
+                  Array.isArray(plansResponse) ? plansResponse : [];
+          console.log('✅ Loaded plans from API');
+        } else {
+          // Use mock data as fallback
+          plans = MOCK_PLANS;
+          usingMockData = true;
+          console.log('⚠️ Using mock plans data (API not available)');
+        }
+
+        // Try to fetch user membership info
+        try {
+          const meResponse = await fetch(`${API}/api/memberships/me`, { 
+            headers: { Authorization: `Bearer ${token}` } 
+          });
+          if (meResponse.ok) {
+            meData = await meResponse.json();
+          }
+        } catch (e) {
+          console.log('⚠️ Could not fetch membership status');
+        }
+
+        if (plans.length === 0) {
+          plansContainer.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+              <i class="fas fa-exclamation-circle" style="font-size: 64px; color: #94a3b8; margin-bottom: 20px;"></i>
+              <h3 style="font-size: 24px; color: #475569; margin-bottom: 10px;">No plans available</h3>
+              <p style="color: #64748b;">Please check back later or contact support.</p>
+            </div>
+          `;
+          return;
+        }
+
+        // Show notice if using mock data
+        if (usingMockData) {
+          const banner = document.getElementById('status');
+          banner.style.display = 'flex';
+          banner.style.background = 'linear-gradient(135deg, #fef3c7, #fde68a)';
+          banner.style.borderColor = '#f59e0b';
+          banner.innerHTML = `
+            <div>
+              <i class="fas fa-info-circle" style="color: #f59e0b;"></i>
+              <strong>Demo Mode:</strong> Showing sample plans. API server not connected.
+            </div>
+          `;
+        }
+
+        // Render plans
+        plansContainer.innerHTML = plans.map((plan, index) => planCard(plan, index)).join('');
+
+        // Setup modal and payment flow
+        setupPaymentModal(plans, token, usingMockData);
+
+        // Show existing membership status (only if not using mock data)
+        if (!usingMockData && meData && meData.active) {
+          showMembershipStatus(meData);
+        }
+
+        // Handle return from payment (only if not using mock data)
+        if (!usingMockData) {
+          handlePaymentReturn(token);
+        }
+
+      } catch (error) {
+        console.error('Load error:', error);
+        
+        // Last resort: show mock data with error message
+        plans = MOCK_PLANS;
+        plansContainer.innerHTML = plans.map((plan, index) => planCard(plan, index)).join('');
+        setupPaymentModal(plans, token, true);
+        
+        const banner = document.getElementById('status');
+        banner.style.display = 'flex';
+        banner.style.background = 'linear-gradient(135deg, #fee2e2, #fecaca)';
+        banner.style.borderColor = '#ef4444';
+        banner.innerHTML = `
+          <div style="color:#b91c1c">
+            <i class="fas fa-exclamation-triangle"></i>
+            <strong>Demo Mode:</strong> API connection failed. Showing sample plans only.
+          </div>
+        `;
+      }
+    }
+
+    function setupPaymentModal(plans, token, usingMockData = false) {
+      let pendingPlan = null;
+      const modal = document.getElementById('pay-modal');
+      const payNowBtn = document.getElementById('pay-now');
+      const payClose = document.getElementById('pay-close');
+      const payCancel = document.getElementById('pay-cancel');
+      const paySummary = document.getElementById('pay-summary');
+
+      function openModal(planKey, cycle) {
+        pendingPlan = { planKey, cycle };
+        const plan = plans.find(x => x.key === planKey);
+        const amount = plan?.prices?.[cycle] || 0;
+        const duration = cycle === 'month' ? '1 Month' : '1 Year';
+        
+        paySummary.innerHTML = `
+          <div style="text-align: center;">
+            <i class="fas ${getPlanIcon(planKey)}" style="font-size: 48px; color: var(--primary); margin-bottom: 15px;"></i>
+            <div style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">${plan?.name || planKey}</div>
+            <div style="font-size: 14px; color: #64748b; margin-bottom: 20px;">${duration} Subscription</div>
+            <div style="font-size: 36px; font-weight: 900; color: var(--primary);">₹${amount.toLocaleString()}</div>
+            ${usingMockData ? '<div style="margin-top: 15px; padding: 10px; background: #fef3c7; border-radius: 8px; font-size: 13px; color: #92400e;"><i class="fas fa-info-circle"></i> Demo mode - No actual payment will be processed</div>' : ''}
+          </div>
+        `;
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+      }
+
+      // Setup event listeners
+      payClose?.addEventListener('click', closeModal);
+      payCancel?.addEventListener('click', closeModal);
+
+      // Wire up buy buttons
+      document.querySelectorAll('[data-mock-buy]').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const planKey = this.getAttribute('data-plan');
+          const cycle = this.getAttribute('data-cycle');
+          openModal(planKey, cycle);
+        });
+      });
+
+      // Handle payment
+      payNowBtn?.addEventListener('click', async function() {
+        if (!pendingPlan) return;
+
+        payNowBtn.disabled = true;
+        payNowBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+        if (usingMockData) {
+          // Simulate payment in demo mode
+          setTimeout(() => {
+            closeModal();
+            
+            const banner = document.getElementById('status');
+            banner.style.display = 'flex';
+            banner.style.background = 'linear-gradient(135deg, #d1fae5, #a7f3d0)';
+            banner.style.borderColor = '#10b981';
+            banner.innerHTML = `
+              <div>
+                <i class="fas fa-check-circle" style="color: #10b981; margin-right: 8px;"></i>
+                <strong>Demo Purchase Complete!</strong> In production, this would activate your membership.
+              </div>
+            `;
+            
+            banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            payNowBtn.disabled = false;
+            payNowBtn.innerHTML = '<i class="fas fa-check"></i> Complete Payment';
+          }, 1500);
+          return;
+        }
+
+        try {
+          const resp = await fetch(`${API}/api/memberships/demo-activate`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify(pendingPlan)
+          });
+
+          const data = await resp.json();
+          
+          if (!resp.ok) throw new Error(data.error || 'Failed to activate membership');
+
+          // Success!
+          closeModal();
+          
+          // Show success message
+          const banner = document.getElementById('status');
+          banner.style.display = 'flex';
+          banner.style.background = 'linear-gradient(135deg, #d1fae5, #a7f3d0)';
+          banner.style.borderColor = '#10b981';
+          banner.innerHTML = `
+            <div>
+              <i class="fas fa-check-circle" style="color: #10b981; margin-right: 8px;"></i>
+              <strong>Membership activated!</strong> You can now list your properties.
+            </div>
+            <a href="property_admin.html" class="btn btn-primary">
+              <i class="fas fa-tachometer-alt"></i>
+              Go to Dashboard
+            </a>
+          `;
+
+          // Scroll to banner
+          banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        } catch (error) {
+          alert(error.message);
+          payNowBtn.disabled = false;
+          payNowBtn.innerHTML = '<i class="fas fa-check"></i> Complete Payment';
+        }
+      });
+    }
+
+    function showMembershipStatus(meData) {
+      if (!meData || !meData.active) return;
+
+      const banner = document.getElementById('status');
+      const end = new Date(meData.membership.endAt).toLocaleDateString();
+      const used = meData.usage?.totalProperties || 0;
+      const limit = meData.usage?.limit || 0;
+
+      banner.style.display = 'flex';
+      banner.innerHTML = `
+        <div>
+          <i class="fas fa-crown" style="color: var(--primary); margin-right: 8px;"></i>
+          <strong>Active: ${meData.plan?.name || meData.membership.planKey}</strong> 
+          until ${end} • Usage: ${used}/${limit} properties
+        </div>
+        <a class="btn btn-primary" href="property_admin.html">
+          <i class="fas fa-tachometer-alt"></i>
+          Dashboard
+        </a>
+      `;
+    }
+
+    async function handlePaymentReturn(token) {
+      const params = new URLSearchParams(location.search);
+      const status = params.get('status');
+      const sessionId = params.get('session_id');
+      const banner = document.getElementById('status');
+
+      if (status === 'success' && sessionId) {
+        banner.style.display = 'flex';
+        banner.innerHTML = '<div><i class="fas fa-spinner fa-spin"></i> Confirming your payment...</div>';
+
+        try {
+          const resp = await fetch(`${API}/api/memberships/confirm`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({ sessionId })
+          });
+
+          const data = await resp.json();
+          
+          if (!resp.ok) throw new Error(data.error || 'Confirmation failed');
+
+          banner.style.background = 'linear-gradient(135deg, #d1fae5, #a7f3d0)';
+          banner.style.borderColor = '#10b981';
+          banner.innerHTML = `
+            <div>
+              <i class="fas fa-check-circle" style="color: #10b981;"></i>
+              <strong>Membership activated!</strong> You can now add properties.
+            </div>
+          `;
+        } catch (error) {
+          banner.style.background = 'linear-gradient(135deg, #fee2e2, #fecaca)';
+          banner.style.borderColor = '#ef4444';
+          banner.innerHTML = `<div style="color:#b91c1c"><i class="fas fa-times-circle"></i> ${error.message}</div>`;
+        }
+      } else if (status === 'cancel') {
+        banner.style.display = 'flex';
+        banner.style.background = 'linear-gradient(135deg, #fef3c7, #fde68a)';
+        banner.style.borderColor = '#f59e0b';
+        banner.innerHTML = '<div><i class="fas fa-info-circle" style="color: #f59e0b;"></i> Checkout was cancelled.</div>';
+      }
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', load);
+  </script>
+  
+  <script src="assets/js/script.js" defer></script>
+</body>
+</html>
